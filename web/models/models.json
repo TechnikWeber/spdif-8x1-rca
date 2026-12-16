@@ -1,0 +1,16 @@
+{
+ "board": "S/PDIF switch 8x1 (coax, 75 Ohm)",
+ "revision": "1.0",
+ "date": "2026-12-16",
+ "commit": null,
+ "objects": [
+  {
+   "file": "board.glb.gz",
+   "en": "Board",
+   "de": "Platine",
+   "shown": true,
+   "bytes": 822703,
+   "triangles": 123642
+  }
+ ]
+}

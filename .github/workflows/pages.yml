@@ -1,0 +1,48 @@
+name: 3D view
+
+# Publishes web/ to GitHub Pages (https://technikweber.github.io/spdif-8x1-rca/): the 3D view of the board. Its models
+# in web/models are made on the PC with hardware/tools/export3d.py and committed, because the kicad/kicad container
+# image has no 3D models; this workflow only writes the commit into models.json, for the footnote of the viewer.
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: site
+        run: |
+          mkdir site && cp -r web/. site/
+          python3 - site/models/models.json <<'EOF'
+          import json, os, sys
+          models = json.load(open(sys.argv[1]))
+          models["commit"] = os.environ["GITHUB_SHA"][:7]
+          json.dump(models, open(sys.argv[1], "w"), indent=1)
+          EOF
+          find site -type f -not -path '*/lib/*' | sort | xargs ls -l
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: site }
+
+  deploy:
+    needs: site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy

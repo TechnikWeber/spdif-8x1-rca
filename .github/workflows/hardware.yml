@@ -1,0 +1,57 @@
+name: hardware
+
+on:
+  push:
+    paths: ["hardware/**", ".github/workflows/hardware.yml"]
+  pull_request:
+    paths: ["hardware/**", ".github/workflows/hardware.yml"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:10.0.8
+      options: --user root
+    steps:
+      - uses: actions/checkout@v7
+
+      # The global library tables a fresh KiCad installation creates on its first start;
+      # without them the ERC warns about every standard library.
+      - name: KiCad library tables
+        run: |
+          mkdir -p "$HOME/.config/kicad/10.0"
+          cp /usr/share/kicad/template/sym-lib-table /usr/share/kicad/template/fp-lib-table "$HOME/.config/kicad/10.0/"
+
+      # Electrical rules check; any error or warning fails the job.
+      - name: ERC
+        run: kicad-cli sch erc --severity-all --exit-code-violations -o erc.rpt hardware/spdif-8x1-rca/spdif-8x1-rca.kicad_sch
+      - name: ERC report
+        if: always()
+        run: cat erc.rpt
+
+      # Design rules check with parity against the schematic. The board is routed: any violation (error or
+      # warning), unconnected item or parity difference fails the job.
+      - name: DRC
+        if: always()
+        run: |
+          kicad-cli pcb drc --schematic-parity --severity-all --format json -o drc.json hardware/spdif-8x1-rca/spdif-8x1-rca.kicad_pcb
+          python3 - drc.json <<'EOF'
+          import collections, json, sys
+          report = json.load(open(sys.argv[1]))
+          count = collections.Counter((v["severity"], v["type"]) for v in report["violations"])
+          for (severity, kind), n in sorted(count.items()):
+              print(f"{severity:8s} {kind:28s} {n}")
+          print(f"violations:        {len(report['violations'])}")
+          print(f"unconnected items: {len(report['unconnected_items'])}")
+          print(f"schematic parity:  {len(report['schematic_parity'])}")
+          sys.exit(1 if report["violations"] or report["unconnected_items"] or report["schematic_parity"] else 0)
+          EOF
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: erc-drc
+          path: |
+            erc.rpt
+            drc.json

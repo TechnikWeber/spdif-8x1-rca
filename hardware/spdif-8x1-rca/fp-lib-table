@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "spdif-8x1-rca")(type "KiCad")(uri "${KIPRJMOD}/../lib/spdif-8x1-rca.pretty")(options "")(descr "Project footprints"))
+)
