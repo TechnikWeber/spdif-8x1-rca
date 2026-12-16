@@ -66,9 +66,9 @@ with 1.5 mm gaps on 1.6 mm FR4, which gives 75 Ω with the εr of about 4.5 of J
 
 **Control.** U1 (74HC148, priority encoder) turns a pressed direct select button into a three-bit code, which U2
 (74HC161, counter) loads; the NEXT button makes U2 count on instead. U3 (74HC238, one of eight) switches one of its
-outputs high, and a transistor (MMBT3904, open collector) turns on the relay of that input and its LED. U4 (74HC14,
-Schmitt trigger) makes a debounced clock from every press, and the power-on reset that selects input 1; during the
-reset no relay is on. The 24 V come in through a diode against reverse polarity; a 78L05 makes the 5 V of the
+outputs high: that lights the LED of the input and, through a transistor (MMBT3904, open collector), turns on its
+relay. U4 (74HC14, Schmitt trigger) makes a debounced clock from every press, and the power-on reset that selects
+input 1; during the reset no relay is on. The 24 V come in through a diode against reverse polarity; a 78L05 makes the 5 V of the
 logic.
 
 **Isolation.** Every input has its own ground island around its jack, on both layers. The solder jumper JP1 can tie
