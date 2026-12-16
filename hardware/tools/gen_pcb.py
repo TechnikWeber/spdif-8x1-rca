@@ -8,7 +8,6 @@ import os
 import sys
 import json
 import math
-import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -398,7 +397,7 @@ def build(do_route=True, do_fill=True):
     kit = Kit(PRJ, D.LIB, str(D.PRETTY))
     tb = kit.board.GetTitleBlock()
     tb.SetTitle(D.TITLE)
-    tb.SetDate(datetime.date.today().isoformat())
+    tb.SetDate(D.DATE)
     tb.SetRevision(D.REVISION)
     tb.SetComment(0, '8 inputs + 1 output RCA, relays HB2E-DC24V, logic 74HC148/161/238/14')
     tb.SetComment(1, 'JLCPCB: 2 layers, 1.6 mm FR4, 1 oz, any solder mask colour')

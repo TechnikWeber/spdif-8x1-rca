@@ -9,7 +9,6 @@ flag). At the end kicad-cli exports a netlist, which is checked against design.p
 import os
 import sys
 import copy
-import datetime
 import subprocess
 import tempfile
 
@@ -357,10 +356,9 @@ class Sch:
                                ['uuid', Q(D.uid(f'w-{x1:.3f}-{y1:.3f}-{x2:.3f}-{y2:.3f}'))]])
 
     def write(self, path):
-        today = datetime.date.today().isoformat()
         doc = ['kicad_sch', ['version', '20260306'], ['generator', Q('eeschema')], ['generator_version', Q('10.0')],
                ['uuid', Q(ROOT)], ['paper', Q('A2')],
-               ['title_block', ['title', Q(D.TITLE)], ['date', Q(today)],
+               ['title_block', ['title', Q(D.TITLE)], ['date', Q(D.DATE)],
                 ['rev', Q(D.REVISION)], ['company', Q('')],
                 ['comment', 1, Q('8 inputs + 1 output RCA, relays HB2E-DC24V, logic 74HC148/161/238/14')],
                 ['comment', 2, Q('Inactive inputs terminated with 75 Ohm; inputs galvanically isolated')]],

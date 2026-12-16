@@ -91,8 +91,9 @@ $py = "C:\Program Files\KiCad\10.0\bin\python.exe"
 KiCad files are the source: do not run them again.
 
 As long as their sources stay the same, `gen_libs.py`, `gen_sch.py` and `gen_pcb.py` write the same files at every
-run, apart from the date in the title blocks: their UUIDs are fixed (`gen_pcb.py` seeds KiCad's generator). The
-Gerbers and PDFs of `export.py` then differ only in their dates, the pictures of `images.py` in a few pixels.
+run: their UUIDs are fixed (`gen_pcb.py` seeds KiCad's generator), and the title blocks carry the date of the
+revision (`DATE` in design.py, to be changed with `REVISION`). The Gerbers and PDFs of `export.py` then differ only
+in the dates of their creation, the pictures of `images.py` in a few pixels.
 
 On Linux the scripts should run with `python3` where KiCad 10 is installed; `design.py` looks for kicad-cli and
 the KiCad libraries in `/usr/share/kicad` and `/usr/local/share/kicad`. This has not been tried yet. The pictures

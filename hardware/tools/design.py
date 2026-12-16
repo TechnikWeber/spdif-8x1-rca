@@ -11,6 +11,7 @@ from pathlib import Path
 PROJECT = 'spdif-8x1-rca'
 TITLE = 'S/PDIF switch 8x1 (coax, 75 Ohm)'
 REVISION = '1.0'
+DATE = '2026-12-16'                  # of the revision (title blocks, assembly drawing): change it with REVISION
 REPO_URL = 'https://github.com/TechnikWeber/spdif-8x1-rca'      # also on the back of the board
 LICENSE = 'CERN-OHL-P-2.0'           # of the hardware (hardware/LICENSE), on the back with REPO_URL
 NS = uuid.UUID('6b1f3c1e-8a52-4b7e-9a7e-5d1c0f2a1b00')

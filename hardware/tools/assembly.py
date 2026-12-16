@@ -10,7 +10,6 @@ Run by export.py, or alone with KiCad's Python: python assembly.py [DIR], which 
 import os
 import sys
 import math
-import datetime
 import collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -348,7 +347,7 @@ def page(size, title, subtitle, no, total):
     d.text((MARGIN, 145), f'{title}', font=font(36, True), fill=BLUE)
     if subtitle:
         d.text((MARGIN + d.textlength(title + '   ', font=font(36, True)), 147), subtitle, font=font(32), fill=GREY)
-    info = f'Rev {REV}  ·  {datetime.date.today():%Y-%m-%d}  ·  page {no}/{total}'
+    info = f'Rev {REV}  ·  {D.DATE}  ·  page {no}/{total}'
     f = font(30)
     d.text((size[0] - MARGIN - d.textlength(info, font=f), 82), info, font=f, fill=GREY)
     d.line([(MARGIN, 205), (size[0] - MARGIN, 205)], fill=(160, 160, 160), width=3)
