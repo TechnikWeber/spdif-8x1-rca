@@ -2,7 +2,8 @@
 
     python export3d.py          # with KiCad's Python; writes web/models/
 
-- board.glb.gz: the board as fitted, with solder mask and silkscreen.
+- board.glb.gz: the board as fitted, with solder mask and silkscreen, without the RCA jacks.
+- jacks.glb.gz: the RCA jacks J1-J9 alone, so that the viewer can hide them (as the display of OpenShortWave).
 
 kicad-cli exports the board as GLB, which keeps every face of a model as a part of its own: far too many draw calls
 for a phone. This script merges them into one mesh per colour, in pieces of at most 65 535 points, stores the points
@@ -40,8 +41,17 @@ import design as D  # noqa: E402
 
 PCB = D.PCB_FILE
 OUT = D.REPO / "web" / "models"
-OBJECTS = (                 # file, name in English and German, shown at the start, kicad-cli options
-    ("board.glb.gz", "Board", "Platine", True, ["--include-soldermask", "--include-silkscreen"]),
+
+
+def is_jack(fp):
+    """An RCA jack J1-J9, by its footprint."""
+    return fp.GetFPIDAsString() == D.FP_RCA
+
+
+OBJECTS = (                 # file, name in English and German, shown at the start, its footprints, kicad-cli options
+    ("board.glb.gz", "Board", "Platine", True, lambda fp: not is_jack(fp),
+     ["--include-soldermask", "--include-silkscreen"]),
+    ("jacks.glb.gz", "RCA jacks", "Cinch-Buchsen", True, is_jack, ["--no-board-body"]),
 )
 ROUGHNESS = 0.6             # of the plastic materials
 CHUNK = 65535               # points in one piece of a mesh: its indices fit in 16 bits and stay below 65 535,
@@ -289,9 +299,11 @@ def main():
     listed = []
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp) / "kicad.glb"
-        for file, en, de, shown, options in OBJECTS:
-            run = subprocess.run([D.kicad_cli(), "pcb", "export", "glb", "--no-dnp", "-f", *options, "-o", str(raw),
-                                  str(PCB)], capture_output=True, text=True)
+        for file, en, de, shown, pick, options in OBJECTS:
+            chosen = ",".join(sorted(f.GetReference() for f in board.GetFootprints() if pick(f)))
+            run = subprocess.run([D.kicad_cli(), "pcb", "export", "glb", "--no-dnp", "-f", *options,
+                                  "--component-filter", chosen, "-o", str(raw), str(PCB)], capture_output=True,
+                                 text=True)
             if run.returncode:
                 sys.exit(f"kicad-cli failed for {file}:\n{run.stdout}{run.stderr}")
             gltf, binary = read_glb(raw)

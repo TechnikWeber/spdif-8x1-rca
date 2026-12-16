@@ -9,8 +9,16 @@
    "en": "Board",
    "de": "Platine",
    "shown": true,
-   "bytes": 822703,
-   "triangles": 123642
+   "bytes": 777760,
+   "triangles": 114496
+  },
+  {
+   "file": "jacks.glb.gz",
+   "en": "RCA jacks",
+   "de": "Cinch-Buchsen",
+   "shown": true,
+   "bytes": 59803,
+   "triangles": 11124
   }
  ]
 }

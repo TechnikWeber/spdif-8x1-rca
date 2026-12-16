@@ -15,20 +15,22 @@ and how to order it: [README](../README.md).
 | `fab/spdif-8x1-rca-v1.0-gerbers.zip`, `fab/gerbers/` | Gerbers and drill files for JLCPCB, zipped and unpacked |
 | `fab/spdif-8x1-rca-jlcpcb-bom.csv`, `fab/spdif-8x1-rca-jlcpcb-cpl.csv` | SMD assembly at JLCPCB, top side: parts with their LCSC numbers, and their placement |
 | `lib/spdif-8x1-rca.kicad_sym` | symbol of the relay HB2E (made from KiCad's Omron G5V-2) |
-| `lib/spdif-8x1-rca.pretty/` | footprints of the relay HB2E and of the RCA jack RCJ-041 with its two wire pads |
-| `lib/spdif-8x1-rca.3dshapes/` | 3D models (VRML) of the relay and the jack |
+| `lib/spdif-8x1-rca.pretty/` | footprints of the relay HB2E and of the RCA jack (series RCJ-04) with its two wire pads |
+| `lib/spdif-8x1-rca.3dshapes/` | 3D models (VRML) of the relay and the orange jack RCJ-047 |
 | `tools/` | the scripts (MIT) |
 
 ## Design
 
 ### Board
 
-- 179.5 × 63 mm, 2 layers, 1.6 mm FR4, 1 oz copper; all parts on the top. Four M3 holes without copper.
+- 179.5 × 63 mm, 2 layers, 1.6 mm FR4, 1 oz copper; all parts on the top. Four M3 holes without copper. The back
+  carries the revision and the address of the repository (`REVISION` and `REPO_URL` in design.py).
 - Back edge: inputs J1–J8 and output J9 at a pitch of 15 mm, the 24 V barrel jack J10 at the left. Front edge:
   buttons SW1–SW8, each with its LED, and NEXT (SW9) at the left.
 - Channel k has Jk, Kk, RTk, Dk, Qk, RBk, RBEk, RLk, LEDk and SWk; only the pull-up RPk of SWk sits in the logic
   section.
-- Every jack footprint takes either the board jack RCJ-041 or a coax cable to a panel jack, on the pads SIG and GND
+- Every jack footprint takes either a board jack of the series RCJ-04 (fitted: the orange RCJ-047, LCSC C4992210)
+  or a coax cable to a panel jack, on the pads SIG and GND
   between the jack and its relay. Fit one of them, not both.
 
 ### Signal path (75 Ω)
@@ -75,13 +77,13 @@ $py = "C:\Program Files\KiCad\10.0\bin\python.exe"
 |---|---|
 | `design.py` | the data of the design: parts, nets, placement, paths |
 | `gen_libs.py` | the symbol and the footprints in `lib/`, with the 3D models of `models3d.py` |
-| `models3d.py` | simple 3D models of the relay HB2E and the jack RCJ-041, after their datasheets |
+| `models3d.py` | simple 3D models of the relay HB2E and the jack RCJ-047, after their datasheets |
 | `gen_sch.py` | the schematic, drawn from design.py; compares its netlist (from kicad-cli) with design.py |
 | `gen_pcb.py` | the board: outline, placement, the 75 Ω lines, routing of the logic (`router.py`, `autoroute.py`), zones, silkscreen, the project file with its rules and the library tables |
 | `pcbkit.py`, `sexpr.py` | helpers for pcbnew and for KiCad's file format |
 | `export.py` | Gerbers and their zip, BOM and CPL for JLCPCB, the bill of materials, the schematic PDF, the assembly drawing (`assembly.py`) and the 1:1 print |
 | `images.py` | the pictures in `docs/images/`: 3D views from kicad-cli's raytracer and the copper of both layers |
-| `export3d.py` | the model of the 3D view in `web/models/` |
+| `export3d.py` | the models of the 3D view in `web/models/`: the board, and the RCA jacks on their own, which the viewer can hide |
 
 `gen_sch.py` and `gen_pcb.py` overwrite the schematic and the board. Once the board is edited by hand in KiCad, the
 KiCad files are the source: do not run them again.

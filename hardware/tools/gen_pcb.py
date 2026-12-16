@@ -233,6 +233,9 @@ def silk(kit):
     kit.text('NEXT', 11.5, 56.4, 1.0)
     kit.text('S/PDIF switch 8x1, coax', 75.0, 26.2, 1.5, layer=pcbnew.B_SilkS, thick=0.22)
     kit.text('75 Ohm CPWG: W=1.2 G=1.5 mm, 1.6 mm FR4', 135.0, 26.2, 1.0, layer=pcbnew.B_SilkS, thick=0.15)
+    # revision and repository, in the free strip between the GND vias (y = 43.9) and the control lines
+    kit.text(f"Rev {D.REVISION} - {D.REPO_URL.split('://', 1)[1]}", 100.0, 45.6, 1.2, layer=pcbnew.B_SilkS,
+             thick=0.18)
     # arrange the references
     for c in D.COMPONENTS:
         ref = c['ref']

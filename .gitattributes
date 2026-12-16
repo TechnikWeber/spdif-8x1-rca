@@ -1,0 +1,2 @@
+# three.js is vendored: keep it out of GitHub's language statistics
+web/lib/** linguist-vendored

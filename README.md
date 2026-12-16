@@ -25,10 +25,10 @@
 ![The board in 3D from the front left: buttons and LEDs at the front, eight white relays, the RCA jacks at the back](docs/images/spdif-8x1-rca-3d.png)
 
 *Rev 1.0 as fitted, from the front left: buttons and LEDs along the front edge, the eight relays in the middle, the
-nine RCA jacks along the back edge, supply and logic on the left.*
+nine orange RCA jacks along the back edge, supply and logic on the left.*
 
-**[→ Interactive 3D model](https://technikweber.github.io/spdif-8x1-rca/)**: turn the board in the browser and zoom
-in.
+**[→ Interactive 3D model](https://technikweber.github.io/spdif-8x1-rca/)**: turn the board in the browser, zoom in,
+and hide the RCA jacks to see their footprints and the wire pads.
 
 ## What it does
 
@@ -43,7 +43,8 @@ in.
 - 24 V DC from a plug-in supply (barrel jack 5.5/2.1 mm, centre positive), about 30 mA.
 - Board 179.5 × 63 mm, two layers, all parts on the top. JLCPCB can fit the SMD parts; the relays, jacks, buttons
   and LEDs are through-hole.
-- Each jack can be a board-mounted RCA jack (Same Sky RCJ-041) or a panel jack on a short coax cable, soldered to
+- Each jack can be a board-mounted RCA jack (Same Sky RCJ-047, orange: the usual colour of digital audio on coax) or
+  a panel jack on a short coax cable, soldered to
   two pads (SIG, GND) between the jack and its relay.
 
 ## Status
@@ -92,7 +93,7 @@ the front.*
 ![The bottom of the board, seen from below: no parts, the ground islands of the jacks and the control lines](docs/images/spdif-8x1-rca-3d-bottom.png)
 
 *From above and from below. All parts are on the top; the wire pads SIG and GND sit between each jack and its
-relay.*
+relay. The back carries the revision and the address of this repository.*
 
 ![Page 1 of the assembly drawing: overview of the board with every reference](docs/images/spdif-8x1-rca-assembly.png)
 
@@ -112,7 +113,7 @@ logic and one channel, page 4 is the bill of materials.*
    basic or extended status of the parts (extended parts cost a setup fee each).
 3. **Through-hole parts**, to buy and solder yourself:
    - 8 × relay Panasonic HB2E-DC24V
-   - 9 × RCA jack Same Sky RCJ-041, or panel jacks on coax cable
+   - 9 × RCA jack Same Sky RCJ-047 (orange; any jack of the series RCJ-04 fits), or panel jacks on coax cable
    - up to 9 × button C&K PTS645VL31-2 LFS (6 × 6 mm, right angle)
    - 8 × LED 3 mm, mounted lying
    - 1 × barrel jack 5.5/2.1 mm
@@ -121,7 +122,7 @@ The complete list is the [BOM](hardware/spdif-8x1-rca/spdif-8x1-rca-bom.csv), al
 
 ### Before ordering
 
-- **Own footprints:** the relay HB2E and the jack RCJ-041 were drawn from their datasheets and have not been tried
+- **Own footprints:** the relay HB2E and the RCA jack (series RCJ-04) were drawn from their datasheets and have not been tried
   with real parts. Print [`spdif-8x1-rca-print-1to1.pdf`](hardware/spdif-8x1-rca/spdif-8x1-rca-print-1to1.pdf) at
   actual size (A4 landscape) and hold a relay and a jack against it.
 - **Rotations at JLCPCB:** the placement file carries the usual corrections from KiBot's table (SOIC +270°; SOT-23,
@@ -170,8 +171,8 @@ them again. More in [hardware/README.md](hardware/README.md).
 ## Sources
 
 - Panasonic HB relays, datasheet: https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Generelle/RELAY2.pdf
-- Same Sky RCJ-04 RCA jacks, datasheet: https://www.sameskydevices.com/product/resource/rcj-04.pdf; RCJ-041 at
-  LCSC: C4992759
+- Same Sky RCJ-04 RCA jacks, datasheet: https://www.sameskydevices.com/product/resource/rcj-04.pdf; RCJ-047
+  (orange) at LCSC: C4992210
 - Rotation corrections for JLCPCB: `DEFAULT_ROTATIONS` in KiBot,
   https://github.com/INTI-CMNB/KiBot/blob/master/kibot/misc.py
 - The LCSC numbers of all SMD parts are in the [BOM](hardware/spdif-8x1-rca/spdif-8x1-rca-bom.csv).

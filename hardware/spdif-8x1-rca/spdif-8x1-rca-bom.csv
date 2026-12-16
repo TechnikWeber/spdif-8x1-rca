@@ -5,7 +5,7 @@ Item,Qty,References,Value,Footprint,Part / maker no.,LCSC,Mounting,Function
 4,1,C12,10u,C_0805_2012Metric,0805 10uF 25V X5R,C15850,SMD,78L05 output
 5,10,"D1, D2, D3, D4, D5, D6, D7, D8, D21, D22",1N4148W,D_SOD-123,1N4148W,C81598,SMD,Flyback diode / Decouples /GS / Fast discharge of the power-on reset
 6,1,D20,SS14,D_SMA,SS14,C2480,SMD,Reverse polarity protection
-7,9,"J1, J2, J3, J4, J5, J6, J7, J8, J9",RCJ-041 / wire,RCA_RCJ-041_or_Wire,Same Sky RCJ-041 (or an insulated panel jack on wires),C4992759,THT,"Input 1-8 (S/PDIF coax, 75 Ohm) / Output (S/PDIF coax)"
+7,9,"J1, J2, J3, J4, J5, J6, J7, J8, J9",RCJ-047 / wire,RCA_RCJ-04x_or_Wire,"Same Sky RCJ-047, orange (or an insulated panel jack on wires)",C4992210,THT,"Input 1-8 (S/PDIF coax, 75 Ohm) / Output (S/PDIF coax)"
 8,1,J10,24V DC,BarrelJack_Horizontal,DC-005 barrel jack 5.5/2.1 mm (centre positive),,THT,Supply 24 V DC
 9,8,"K1, K2, K3, K4, K5, K6, K7, K8",HB2E-DC24V,Relay_DPDT_Panasonic_HB2E,Panasonic HB2E-DC24V,,THT,"Relay 2 Form C: pole B signal, pole A shield"
 10,8,"LED1, LED2, LED3, LED4, LED5, LED6, LED7, LED8",LED 3mm,LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm,"LED 3 mm, e.g. green, mounted lying",,THT,Indicator input 1-8

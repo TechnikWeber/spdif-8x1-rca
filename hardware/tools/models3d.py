@@ -4,7 +4,8 @@
 
 - Relay_DPDT_Panasonic_HB2E.wrl: the relay K1-K8, Panasonic (NAIS) HB2E, white body 20.0 x 11.0 mm, 15.7 mm high
   over the board, on four stand-offs, its pins 3.3 mm below the body (HB relays datasheet, page "Dimensions").
-- RCA_SameSky_RCJ-041_Horizontal.wrl: the RCA jack J1-J9, Same Sky RCJ-041 (datasheet of 09/12/2024): black body
+- RCA_SameSky_RCJ-047_Horizontal.wrl: the RCA jack J1-J9, Same Sky RCJ-047 (series RCJ-04, datasheet of 09/12/2024):
+  orange body
   10.0 x 10.0 mm, 13.0 mm high with a 4.0 mm groove along its top, standing on two front feet 1.5 mm high; nickel
   sleeve of 8.3 mm, 9.5 mm long, its axis 8.0 mm over the board; centre contact in a 3.3 mm hole.
 
@@ -17,10 +18,10 @@ import design as D
 
 UNIT = 2.54                 # mm per VRML unit
 HB2E = 'Relay_DPDT_Panasonic_HB2E.wrl'
-RCA = 'RCA_SameSky_RCJ-041_Horizontal.wrl'
+RCA = 'RCA_SameSky_RCJ-047_Horizontal.wrl'
 
 WHITE = (0.90, 0.89, 0.85)
-DARK = (0.10, 0.10, 0.10)
+ORANGE = (0.93, 0.40, 0.04)  # RCJ-047: orange, the colour of digital audio on coax
 HOLE = (0.03, 0.03, 0.03)
 NICKEL = (0.55, 0.56, 0.58)
 TIN = (0.80, 0.80, 0.78)
@@ -96,9 +97,9 @@ def rca():
     hole = revolve([(0.0, 0.0), (1.65, 0.0), (1.65, 0.05), (0.0, 0.05)], zc, 24)
     contact = revolve([(0.0, 0.05), (0.75, 0.05), (0.75, 8.0), (0.0, 8.0)], zc, 24)
     pins = merge([box(-1.0, 1.0, -4.25, -3.75, -2.5, foot + 0.5), box(-0.25, 0.25, -9.5, -7.5, -2.0, foot + 0.5)])
-    return ['#VRML V2.0 utf8\n', '# Same Sky RCJ-041 RCA jack (hardware/tools/models3d.py)\n',
-            shape(*body, DARK, spec=0.1, shine=0.2), shape(*feet, DARK, spec=0.1, shine=0.2),
-            shape(*sleeve, NICKEL, spec=0.6, shine=0.6), shape(*insert, DARK, spec=0.1, shine=0.1),
+    return ['#VRML V2.0 utf8\n', '# Same Sky RCJ-047 RCA jack, orange (hardware/tools/models3d.py)\n',
+            shape(*body, ORANGE, spec=0.1, shine=0.2), shape(*feet, ORANGE, spec=0.1, shine=0.2),
+            shape(*sleeve, NICKEL, spec=0.6, shine=0.6), shape(*insert, ORANGE, spec=0.1, shine=0.1),
             shape(*hole, HOLE, spec=0.0, shine=0.0), shape(*contact, NICKEL, spec=0.6, shine=0.6),
             shape(*pins, TIN, spec=0.5, shine=0.5)]
 

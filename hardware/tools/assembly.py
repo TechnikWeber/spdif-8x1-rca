@@ -430,7 +430,7 @@ def page_overview(board, parts, total):
         '• All parts sit on the top side. Solder the SMD parts (0805, SOD-123, SOT-23, SOIC) first – by hand or by '
         'JLCPCB (hardware/fab, the files *-jlcpcb-bom.csv and *-jlcpcb-cpl.csv) –, then J10, the relays K1–K8, the '
         'buttons, the LEDs and last the RCA jacks or the wires.',
-        '• J1–J9: either the board jack RCJ-041 OR a 75 Ohm coax cable to a panel jack (mounted insulated) on the '
+        '• J1–J9: either the board jack RCJ-047 OR a 75 Ohm coax cable to a panel jack (mounted insulated) on the '
         'solder points SIG/GND – not both.',
         '• Controls: direct select buttons SW1–SW8 and/or NEXT (SW9); either or both can be fitted.',
         '• Red pads: pin 1 (IC, transistor, relay), cathode (diode, LED – square pad), plus (electrolytic C10). '
@@ -544,7 +544,7 @@ def build(pcb_path, out_pdf):
                          'logic section.',
                          '• Dk (1N4148W): cathode band to the red pad. LEDk: cathode = red (square) pad, mounted '
                          'lying, its lens towards the front.',
-                         '• Jk: RCJ-041 on the large pads OR the cable on SIG/GND. RTk (75 Ω) terminates the input '
+                         '• Jk: RCJ-047 on the large pads OR the cable on SIG/GND. RTk (75 Ω) terminates the input '
                          'while channel k is not selected.',
                      ], fr=32, fv=27)
     p4 = page_bom(parts, total)

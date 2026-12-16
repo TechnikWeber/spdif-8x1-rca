@@ -5825,7 +5825,7 @@
 		)
 		(property
 			"Value"
-			"RCJ-041 / wire"
+			"RCJ-047 / wire"
 			(at 402.971 40.64 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5833,7 +5833,7 @@
 		)
 		(property
 			"Footprint"
-			"spdif-8x1-rca:RCA_RCJ-041_or_Wire"
+			"spdif-8x1-rca:RCA_RCJ-04x_or_Wire"
 			(at 400.05 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5860,12 +5860,12 @@
 		)
 		(property
 			"MPN"
-			"Same Sky RCJ-041 (or an insulated panel jack on wires)"
+			"Same Sky RCJ-047, orange (or an insulated panel jack on wires)"
 			(at 400.05 40.64 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C4992759" (at 400.05 40.64 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C4992210" (at 400.05 40.64 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "4eae31db-7456-55b7-b490-6065e709002d"))
 		(pin "2" (uuid "fbe14985-5828-58bf-ac7f-09d7756f8093"))
 		(instances
@@ -6318,7 +6318,7 @@
 		)
 		(property
 			"Value"
-			"RCJ-041 / wire"
+			"RCJ-047 / wire"
 			(at 43.561 200.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6326,7 +6326,7 @@
 		)
 		(property
 			"Footprint"
-			"spdif-8x1-rca:RCA_RCJ-041_or_Wire"
+			"spdif-8x1-rca:RCA_RCJ-04x_or_Wire"
 			(at 40.64 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6353,12 +6353,12 @@
 		)
 		(property
 			"MPN"
-			"Same Sky RCJ-041 (or an insulated panel jack on wires)"
+			"Same Sky RCJ-047, orange (or an insulated panel jack on wires)"
 			(at 40.64 200.66 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C4992759" (at 40.64 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C4992210" (at 40.64 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "0af89184-af80-526b-8b3f-a96eff9aa522"))
 		(pin "2" (uuid "03b8173e-3a30-5803-975e-9fc3b191eae9"))
 		(instances
@@ -7243,7 +7243,7 @@
 		)
 		(property
 			"Value"
-			"RCJ-041 / wire"
+			"RCJ-047 / wire"
 			(at 183.261 200.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7251,7 +7251,7 @@
 		)
 		(property
 			"Footprint"
-			"spdif-8x1-rca:RCA_RCJ-041_or_Wire"
+			"spdif-8x1-rca:RCA_RCJ-04x_or_Wire"
 			(at 180.34 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7278,12 +7278,12 @@
 		)
 		(property
 			"MPN"
-			"Same Sky RCJ-041 (or an insulated panel jack on wires)"
+			"Same Sky RCJ-047, orange (or an insulated panel jack on wires)"
 			(at 180.34 200.66 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C4992759" (at 180.34 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C4992210" (at 180.34 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "dc0138a2-2ce0-5e47-bd04-8699d7b0e945"))
 		(pin "2" (uuid "e303a83f-8cf9-5205-bd32-390d4c1011f2"))
 		(instances
@@ -8168,7 +8168,7 @@
 		)
 		(property
 			"Value"
-			"RCJ-041 / wire"
+			"RCJ-047 / wire"
 			(at 322.961 200.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8176,7 +8176,7 @@
 		)
 		(property
 			"Footprint"
-			"spdif-8x1-rca:RCA_RCJ-041_or_Wire"
+			"spdif-8x1-rca:RCA_RCJ-04x_or_Wire"
 			(at 320.04 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8203,12 +8203,12 @@
 		)
 		(property
 			"MPN"
-			"Same Sky RCJ-041 (or an insulated panel jack on wires)"
+			"Same Sky RCJ-047, orange (or an insulated panel jack on wires)"
 			(at 320.04 200.66 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C4992759" (at 320.04 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C4992210" (at 320.04 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "a0874be5-0086-5fe8-afc0-89d4d502342f"))
 		(pin "2" (uuid "d9198f26-d616-5c8c-ad6a-581ddc617e6a"))
 		(instances
@@ -9093,7 +9093,7 @@
 		)
 		(property
 			"Value"
-			"RCJ-041 / wire"
+			"RCJ-047 / wire"
 			(at 462.661 200.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9101,7 +9101,7 @@
 		)
 		(property
 			"Footprint"
-			"spdif-8x1-rca:RCA_RCJ-041_or_Wire"
+			"spdif-8x1-rca:RCA_RCJ-04x_or_Wire"
 			(at 459.74 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9128,12 +9128,12 @@
 		)
 		(property
 			"MPN"
-			"Same Sky RCJ-041 (or an insulated panel jack on wires)"
+			"Same Sky RCJ-047, orange (or an insulated panel jack on wires)"
 			(at 459.74 200.66 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C4992759" (at 459.74 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C4992210" (at 459.74 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "4621a2e7-d329-56f6-89b5-2395bd47d76a"))
 		(pin "2" (uuid "7e50b8c8-7978-5fc2-8e51-ee03c711f6a2"))
 		(instances
@@ -10018,7 +10018,7 @@
 		)
 		(property
 			"Value"
-			"RCJ-041 / wire"
+			"RCJ-047 / wire"
 			(at 43.561 292.1 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10026,7 +10026,7 @@
 		)
 		(property
 			"Footprint"
-			"spdif-8x1-rca:RCA_RCJ-041_or_Wire"
+			"spdif-8x1-rca:RCA_RCJ-04x_or_Wire"
 			(at 40.64 292.1 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10053,12 +10053,12 @@
 		)
 		(property
 			"MPN"
-			"Same Sky RCJ-041 (or an insulated panel jack on wires)"
+			"Same Sky RCJ-047, orange (or an insulated panel jack on wires)"
 			(at 40.64 292.1 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C4992759" (at 40.64 292.1 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C4992210" (at 40.64 292.1 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "7b996c3a-fa95-52e6-933f-6fccb63e96d8"))
 		(pin "2" (uuid "db694668-6a4c-5ab5-bc3d-ccfe153bb410"))
 		(instances
@@ -10943,7 +10943,7 @@
 		)
 		(property
 			"Value"
-			"RCJ-041 / wire"
+			"RCJ-047 / wire"
 			(at 183.261 292.1 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10951,7 +10951,7 @@
 		)
 		(property
 			"Footprint"
-			"spdif-8x1-rca:RCA_RCJ-041_or_Wire"
+			"spdif-8x1-rca:RCA_RCJ-04x_or_Wire"
 			(at 180.34 292.1 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10978,12 +10978,12 @@
 		)
 		(property
 			"MPN"
-			"Same Sky RCJ-041 (or an insulated panel jack on wires)"
+			"Same Sky RCJ-047, orange (or an insulated panel jack on wires)"
 			(at 180.34 292.1 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C4992759" (at 180.34 292.1 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C4992210" (at 180.34 292.1 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "c28275f8-bc55-5824-8221-1177e4cf05a0"))
 		(pin "2" (uuid "ba207046-a7ba-50aa-a230-5342835a7a35"))
 		(instances
@@ -11868,7 +11868,7 @@
 		)
 		(property
 			"Value"
-			"RCJ-041 / wire"
+			"RCJ-047 / wire"
 			(at 322.961 292.1 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11876,7 +11876,7 @@
 		)
 		(property
 			"Footprint"
-			"spdif-8x1-rca:RCA_RCJ-041_or_Wire"
+			"spdif-8x1-rca:RCA_RCJ-04x_or_Wire"
 			(at 320.04 292.1 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11903,12 +11903,12 @@
 		)
 		(property
 			"MPN"
-			"Same Sky RCJ-041 (or an insulated panel jack on wires)"
+			"Same Sky RCJ-047, orange (or an insulated panel jack on wires)"
 			(at 320.04 292.1 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C4992759" (at 320.04 292.1 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C4992210" (at 320.04 292.1 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "99365aa3-1cc1-5d12-a58f-aae8a4618691"))
 		(pin "2" (uuid "6e8c528c-baeb-570c-aae4-bc48e575ad84"))
 		(instances
@@ -12793,7 +12793,7 @@
 		)
 		(property
 			"Value"
-			"RCJ-041 / wire"
+			"RCJ-047 / wire"
 			(at 462.661 292.1 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12801,7 +12801,7 @@
 		)
 		(property
 			"Footprint"
-			"spdif-8x1-rca:RCA_RCJ-041_or_Wire"
+			"spdif-8x1-rca:RCA_RCJ-04x_or_Wire"
 			(at 459.74 292.1 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12828,12 +12828,12 @@
 		)
 		(property
 			"MPN"
-			"Same Sky RCJ-041 (or an insulated panel jack on wires)"
+			"Same Sky RCJ-047, orange (or an insulated panel jack on wires)"
 			(at 459.74 292.1 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C4992759" (at 459.74 292.1 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C4992210" (at 459.74 292.1 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "19a9541b-6c82-5b60-9f19-2ba235cf20da"))
 		(pin "2" (uuid "5f44aa7f-48f8-5f5d-a42c-ca7500d8f941"))
 		(instances

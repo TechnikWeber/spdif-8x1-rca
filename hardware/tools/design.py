@@ -11,6 +11,7 @@ from pathlib import Path
 PROJECT = 'spdif-8x1-rca'
 TITLE = 'S/PDIF switch 8x1 (coax, 75 Ohm)'
 REVISION = '1.0'
+REPO_URL = 'https://github.com/TechnikWeber/spdif-8x1-rca'      # also on the back of the board
 NS = uuid.UUID('6b1f3c1e-8a52-4b7e-9a7e-5d1c0f2a1b00')
 
 # ---------------------------------------------------------------- files
@@ -105,8 +106,8 @@ FP_SOIC16 = 'Package_SO:SOIC-16_3.9x9.9mm_P1.27mm'
 FP_SOIC14 = 'Package_SO:SOIC-14_3.9x8.7mm_P1.27mm'
 FP_SW = 'Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx31-2LFS'
 FP_LED = 'LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm'
-FP_RCA = LIB + ':RCA_RCJ-041_or_Wire'
-RCA_MPN = 'Same Sky RCJ-041 (or an insulated panel jack on wires)'
+FP_RCA = LIB + ':RCA_RCJ-04x_or_Wire'
+RCA_MPN = 'Same Sky RCJ-047, orange (or an insulated panel jack on wires)'
 
 COMPONENTS = []
 
@@ -123,9 +124,9 @@ def add(ref, value, symbol, footprint, pins, pcb, **kw):
 for i in range(N_CH):
     k = i + 1
     X = XCH[i]
-    add(f'J{k}', 'RCJ-041 / wire', 'Connector:Conn_Coaxial', FP_RCA,
+    add(f'J{k}', 'RCJ-047 / wire', 'Connector:Conn_Coaxial', FP_RCA,
         {'1': f'/IN{k}', '2': f'/SH{k}'}, (X, 0.0, 0),
-        mpn=RCA_MPN, lcsc='C4992759', desc=f'Input {k} (S/PDIF coax, 75 Ohm)')
+        mpn=RCA_MPN, lcsc='C4992210', desc=f'Input {k} (S/PDIF coax, 75 Ohm)')
     add(f'K{k}', 'HB2E-DC24V', LIB + ':HB2E', LIB + ':Relay_DPDT_Panasonic_HB2E',
         {'9': f'/IN{k}', '15': '/OUT', '16': f'/T{k}',
          '8': f'/SH{k}', '2': '/GND_OUT', '1': f'/TS{k}',
@@ -155,9 +156,9 @@ for i in range(N_CH):
     add(f'RP{k}', '10k', 'Device:R', FP_R, {'1': f'/I{k}', '2': '+5V'},
         None, mpn='0805 10k 1%', lcsc='C17414', desc='Pull-up of the button')
 
-add('J9', 'RCJ-041 / wire', 'Connector:Conn_Coaxial', FP_RCA,
+add('J9', 'RCJ-047 / wire', 'Connector:Conn_Coaxial', FP_RCA,
     {'1': '/OUT', '2': '/GND_OUT'}, (X_OUT, 0.0, 0),
-    mpn=RCA_MPN, lcsc='C4992759', desc='Output (S/PDIF coax)')
+    mpn=RCA_MPN, lcsc='C4992210', desc='Output (S/PDIF coax)')
 
 # ---- logic ----------------------------------------------------------------
 add('U1', '74HC148', '74xx:74LS148', FP_SOIC16,

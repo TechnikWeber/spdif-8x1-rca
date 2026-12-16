@@ -1,7 +1,7 @@
 """The project libraries in hardware/lib:
 
 - spdif-8x1-rca.pretty/Relay_DPDT_Panasonic_HB2E.kicad_mod
-- spdif-8x1-rca.pretty/RCA_RCJ-041_or_Wire.kicad_mod
+- spdif-8x1-rca.pretty/RCA_RCJ-04x_or_Wire.kicad_mod
 - spdif-8x1-rca.kicad_sym: the symbol HB2E, made from the Omron G5V-2 symbol of the KiCad library
 - spdif-8x1-rca.3dshapes: the 3D models of both footprints (models3d.py)
 
@@ -104,7 +104,7 @@ def hb2e():
 
 
 # ---------------------------------------------------------------------------
-# RCA jack Same Sky (CUI) RCJ-041 (LCSC C4992759) OR the wires to a panel jack
+# RCA jack of the Same Sky (CUI) series RCJ-04, here the orange RCJ-047 (LCSC C4992210), OR the wires to a panel jack
 # Origin on the axis of the jack at the front of its body, which lies on the board edge.
 # The jack points to -y, out of the board. After the datasheet (09/12/2024):
 #   pad 1 (centre contact): slot 1.3 x 2.5 across the axis, 4.0 mm behind the front
@@ -114,10 +114,10 @@ def hb2e():
 #   pad 2 (shield) at (+2.0, 13.0)
 # ---------------------------------------------------------------------------
 def rca():
-    name = 'RCA_RCJ-041_or_Wire'
-    s = header(name, 'RCA jack Same Sky RCJ-041 (horizontal, THT) or wire pads for a panel mount RCA jack; '
+    name = 'RCA_RCJ-04x_or_Wire'
+    s = header(name, 'RCA jack Same Sky series RCJ-04, e.g. RCJ-047 (horizontal, THT), or wire pads for a panel mount RCA jack; '
                'front face at board edge, https://www.sameskydevices.com/product/resource/rcj-04.pdf',
-               'RCA cinch phono jack coax SPDIF RCJ-041 wire')
+               'RCA cinch phono jack coax SPDIF RCJ-041 RCJ-047 wire')
     s += text('Reference', 'REF**', 6.6, 6.0, 'F.Fab')
     s += text('Value', name, 0, 16.0, 'F.Fab')
     s += text('user', 'SIG', -3.81, 15.3, 'F.SilkS', 0.8, 0.12)
