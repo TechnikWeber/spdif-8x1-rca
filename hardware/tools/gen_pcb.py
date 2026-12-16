@@ -42,12 +42,17 @@ LOGIC = {
     'R20': (10.0, 18.0, 0), 'C20': (10.0, 20.0, 0), 'R21': (10.0, 22.0, 0), 'D21': (10.0, 24.4, 0),
     'R22': (10.0, 26.8, 0), 'R23': (10.0, 29.0, 0), 'C21': (10.0, 31.0, 0), 'D22': (10.0, 33.4, 0),
     'SW9': (11.5, D.Y_SW, 180), 'JP1': (44.0, 27.0, 0),
+    # keeping the input over power-off: the coin cell holder on the bottom under the supply, its pin 1 (+) by U2
+    'BT1': (25.5, 23.0, 50), 'R24': (25.5, 19.6, 90), 'D23': (29.0, 22.2, 270),
+    'R25': (21.9, 28.4, 90), 'D24': (18.4, 28.9, 0), 'R26': (18.4, 32.0, 0),
 }
+BOTTOM = ('BT1',)                # parts on the bottom side: (x, y) is pin 1, the rotation that of the flipped part
 for _k in range(1, 9):
     LOGIC[f'RP{_k}'] = (X_IVIA[_k], Y_RP, 270)
 # J10 lies with its front face on the back edge, 13.5 mm in front of its pin 1. KiCad's footprint of the Würth jack
-# has no 3D model in KiCad's library: it gets ours (models3d.py).
-OWN3D = {'Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002': models3d.WRDC}
+# has no 3D model in KiCad's library: it gets Würth's, with the offset (mm, y up the footprint) and rotation that
+# OpenShortWave uses (its origin lies on the axis of the jack).
+OWN3D = {'Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002': (models3d.WRDC, (0, -9.9, 5.35), (0, 0, 0))}
 
 
 def pos_of(c):
@@ -287,6 +292,18 @@ def silk(kit):
     r.SetTextAngleDegrees(270)
     kit.fps['U1'].Reference().SetPosition(V(27.5, 39.7))
     kit.fps['C1'].Reference().SetPosition(V(30.6, 52.8))
+    # around the parts of the coin cell: clear of the pads, of each other and of the bodies of the ICs
+    for ref, x, y, angle in (('C4', 22.5, 21.1, 0), ('R24', 27.3, 18.3, 90), ('D23', 30.0, 19.55, 0),
+                             ('U10', 30.5, 13.4, 0), ('D24', 14.9, 28.9, 0), ('R25', 21.9, 31.0, 0),
+                             ('R26', 18.4, 33.8, 0)):
+        r = kit.fps[ref].Reference()
+        r.SetPosition(V(x, y))
+        r.SetTextAngleDegrees(angle)
+    # the coin cell holder on the bottom: below its body "BT1 CR2032", as read from below (mirrored: BT1 to the right)
+    r = kit.fps['BT1'].Reference()
+    r.SetPosition(V(41.4, 25.2))
+    r.SetTextAngleDegrees(0)
+    kit.text('CR2032', 36.4, 25.2, 1.0, layer=pcbnew.B_SilkS)
 
 
 # ------------------------------------------------------------------ project file
@@ -414,7 +431,10 @@ def build(do_route=True, do_fill=True):
         x, y, r = pos_of(c)
         fp = kit.place(c, x, y, r, SCH_FILE)
         if c['footprint'] in OWN3D:
-            fp.Models()[0].m_Filename = models3d.model_path(OWN3D[c['footprint']])
+            name, off, rot = OWN3D[c['footprint']]
+            m = fp.Models()[0]
+            m.m_Filename = models3d.model_path(name)
+            m.m_Offset, m.m_Rotation = pcbnew.VECTOR3D(*off), pcbnew.VECTOR3D(*rot)
         # as "Update PCB from Schematic": the fields of the symbols and the nets of unconnected pins
         for name, val in symbol_fields(c).items():
             fp.SetField(name, val)
@@ -425,6 +445,10 @@ def build(do_route=True, do_fill=True):
             num = p.GetNumber()
             if num in c['pins'] and c['pins'][num] is None:
                 p.SetNet(kit.net(nc_netname(c, num)))
+        if c['ref'] in BOTTOM:                      # with its fields to B.Fab
+            fp.SetOrientationDegrees(0)
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+            fp.SetOrientationDegrees(r)
     route_columns(kit)
     route_rf(kit)
     route_channel(kit)

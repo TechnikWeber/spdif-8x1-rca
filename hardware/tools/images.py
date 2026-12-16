@@ -29,7 +29,7 @@ WIDTH = 1600                # px of the pictures
 OVER = 4                    # oversampling of the copper layers
 SLANT = ['--side', 'top', '--rotate', '-40,0,10', '--perspective', '--zoom', '1.3']
 TOP = ['--side', 'top', '--zoom', '1.7']
-BACK = ['--side', 'top', '--rotate', '-40,0,190', '--perspective', '--zoom', '1.3']
+BACK = ['--side', 'top', '--rotate', '-40,0,190', '--perspective', '--zoom', '1.2']    # room for the shadow of BT1
 BOTTOM = ['--side', 'bottom', '--zoom', '1.7']
 VIEWS = {'3d.png': (SLANT, (2800, 1600)), '3d-back.png': (BACK, (2800, 1600)), '3d-top.png': (TOP, (2800, 1100)),
          '3d-bottom.png': (BOTTOM + ['--solid'], (2800, 1100))}        # no shadow: it would lie behind the board

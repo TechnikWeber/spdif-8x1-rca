@@ -2,8 +2,10 @@
 
 - spdif-8x1-rca.pretty/Relay_DPDT_Panasonic_HB2E.kicad_mod
 - spdif-8x1-rca.pretty/RCA_RCJ-04x_or_Wire.kicad_mod
+- spdif-8x1-rca.pretty/BatteryHolder_Wuerth_79528211_1x2032.kicad_mod
 - spdif-8x1-rca.kicad_sym: the symbol HB2E, made from the Omron G5V-2 symbol of the KiCad library
-- spdif-8x1-rca.3dshapes: the 3D models of both footprints and of the barrel jack J10 (models3d.py)
+- spdif-8x1-rca.3dshapes: the 3D models of the relay and the RCA jack (models3d.py), and Würth's models of the coin
+  cell holder and of the barrel jack J10
 
     python gen_libs.py          # with KiCad's Python, see hardware/README.md
 """
@@ -49,6 +51,12 @@ def poly(pts, layer, w):
             f'(layer "{layer}") (uuid "{u()}"))\n')
 
 
+def arc(start, mid, end, layer, w):
+    (x1, y1), (xm, ym), (x2, y2) = start, mid, end
+    return (f'\t(fp_arc (start {f(x1)} {f(y1)}) (mid {f(xm)} {f(ym)}) (end {f(x2)} {f(y2)}) '
+            f'(stroke (width {f(w)}) (type solid)) (layer "{layer}") (uuid "{u()}"))\n')
+
+
 def text(kind, txt, x, y, layer, size=1.0, thick=0.15, hide=False):
     h = ' (hide yes)' if hide else ''
     if kind in ('Reference', 'Value'):
@@ -67,16 +75,21 @@ def pad_tht(num, shape, x, y, sx, sy, drill, layers='"*.Cu" "*.Mask"'):
             f'(layers {layers}) (remove_unused_layers no) (uuid "{u()}"))\n')
 
 
+def pad_npth(x, y, d):
+    return (f'\t(pad "" np_thru_hole circle (at {f(x)} {f(y)}) (size {f(d)} {f(d)}) (drill {f(d)}) '
+            f'(layers "*.Cu" "*.Mask") (uuid "{u()}"))\n')
+
+
 def header(name, descr, tags):
     _item.update(footprint=name, n=0)
     return (f'(footprint "{name}"\n\t(version 20260206)\n\t(generator "{D.PROJECT}-gen")\n'
             f'\t(layer "F.Cu")\n\t(descr "{descr}")\n\t(tags "{tags}")\n')
 
 
-def footer(model=None):
+def footer(model=None, offset=(0, 0, 0), rotate=(0, 0, 0)):
     s = '\t(attr through_hole)\n\t(duplicate_pad_numbers_are_jumpers no)\n'
     if model:
-        s += models3d.model_entry(model)
+        s += models3d.model_entry(model, offset, rotate)
     return s + '\t(embedded_fonts no)\n)\n'
 
 
@@ -147,9 +160,43 @@ def rca():
     return name, s
 
 
+# ---------------------------------------------------------------------------
+# Coin cell holder Würth WA-BCPH 79528211 (CR2032 or CR2025), THT, after its datasheet (revision 002.001 of
+# 2023-09-26, "Recommended Land Pattern"). Origin at pin 1 (+, the contact in the tab); the centre of the cell 13.8 mm
+# to the right, pin 2 (-) 6.3 mm further. Three plastic pegs in holes of 1.8 mm: 8.1 mm left and right of the centre
+# and 4.6 mm above it, and one 9.4 mm below it. Body: 22.8 mm round with the tab of pin 1, 27.8 mm long. Würth's model
+# stands on 2.0 mm feet at the contacts, its pegs 0.3 mm in their holes, and is 8.4 mm high.
+# 3D model: Würth's STEP (y up, origin at the centre of the cell under the body, the tab to +x): turned upright and
+# by 180 degrees, lifted by its feet; its pins lie 0.05 mm left of the datasheet's, so it sits at x = 13.75.
+# ---------------------------------------------------------------------------
+def holder():
+    name = 'BatteryHolder_Wuerth_79528211_1x2032'
+    cx, r = 13.8, 11.4
+    s = header(name, 'Wuerth WA-BCPH coin cell holder 79528211 for CR2032 or CR2025, horizontal, THT, '
+               'https://www.we-online.com/components/products/datasheet/79528211.pdf',
+               'battery holder coin cell CR2032 CR2025 Wuerth WA-BCPH 79528211')
+    s += text('Reference', 'REF**', cx, -13.2, 'F.SilkS')
+    s += text('Value', name, cx, 13.2, 'F.Fab')
+    s += text('user', '${REFERENCE}', cx, 0, 'F.Fab')
+
+    def outline(rr, half, left, layer, w):
+        xm = cx - (rr * rr - half * half) ** 0.5            # where the edges of the tab meet the circle
+        return (arc((xm, -half), (cx + rr, 0), (xm, half), layer, w) + line(xm, half, left, half, layer, w)
+                + line(left, half, left, -half, layer, w) + line(left, -half, xm, -half, layer, w))
+    s += outline(r, 3.3, -2.6, 'F.Fab', 0.1)
+    s += outline(r + 0.11, 3.41, -2.71, 'F.SilkS', 0.12)     # no + at pin 1: turned with the part it reads as x
+    s += outline(r + 0.5, 3.8, -3.1, 'F.CrtYd', 0.05)
+    s += pad_tht('1', 'rect', 0, 0, 2.0, 2.0, 1.0)
+    s += pad_tht('2', 'circle', cx + 6.3, 0, 2.0, 2.0, 1.0)
+    for x, y in ((cx - 8.1, -4.6), (cx + 8.1, -4.6), (cx, 9.4)):
+        s += pad_npth(x, y, 1.8)
+    s += footer(models3d.HOLDER, (13.75, 0, 2.0), (-90, 0, 180))
+    return name, s
+
+
 def write_fps():
     D.PRETTY.mkdir(parents=True, exist_ok=True)
-    for fn in (hb2e, rca):
+    for fn in (hb2e, rca, holder):
         name, s = fn()
         (D.PRETTY / (name + '.kicad_mod')).write_text(s, encoding='utf8', newline='\n')
         print('footprint', name)

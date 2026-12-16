@@ -1,5 +1,7 @@
 """The assembly drawing (PDF, 4 pages, 300 dpi), drawn straight from the board.
 
+All views are from the top; a part on the bottom side (the coin cell holder BT1) is drawn dashed.
+
   page 1  overview: through-hole parts and ICs
   page 2  detail A: supply, clock and reset, logic, pull-ups RP1-RP8
   page 3  detail B: channel 1 (channels 2-8 are the same)
@@ -30,7 +32,8 @@ BLUE = (25, 70, 170)
 CYAN = (0, 150, 200)
 RED = (210, 35, 35)
 GREY = (120, 120, 120)
-POLARIZED = ('U', 'D', 'LED', 'Q', 'K')          # pad 1 marked red
+BOTTOM_INK = (40, 40, 40)
+POLARIZED = ('U', 'D', 'LED', 'Q', 'K', 'BT')    # pad 1 marked red
 BODY_FILL = {'R': (212, 228, 250), 'RT': (212, 228, 250), 'RB': (212, 228, 250), 'RBE': (212, 228, 250),
              'RL': (212, 228, 250), 'RP': (212, 228, 250), 'C': (250, 230, 200), 'D': (232, 218, 246),
              'LED': (210, 245, 200), 'Q': (215, 240, 215), 'U': (226, 226, 226), 'K': (248, 246, 214),
@@ -98,8 +101,9 @@ class Part:
         self.fp = fp
         self.ref = fp.GetReference()
         self.pads = list(fp.Pads())
-        self.fab = [g for g in fp.GraphicalItems()
-                    if g.Type() == pcbnew.PCB_SHAPE_T and g.GetLayer() == pcbnew.F_Fab]
+        self.bottom = fp.IsFlipped()            # on the bottom side: drawn dashed
+        fab = pcbnew.B_Fab if self.bottom else pcbnew.F_Fab
+        self.fab = [g for g in fp.GraphicalItems() if g.Type() == pcbnew.PCB_SHAPE_T and g.GetLayer() == fab]
         pr = None
         for p in self.pads:
             pr = bbox_mm(p) if pr is None else union(pr, bbox_mm(p))
@@ -142,6 +146,47 @@ class View:
         return (self.ox, self.oy, self.ox + w, self.oy + h)
 
 
+def arc_points(g):
+    c, s, e, m = vmm(g.GetCenter()), vmm(g.GetStart()), vmm(g.GetEnd()), vmm(g.GetArcMid())
+    r = math.hypot(s[0] - c[0], s[1] - c[1])
+    ang = [math.atan2(p[1] - c[1], p[0] - c[0]) for p in (s, e, m)]
+    sweep = (ang[1] - ang[0]) % (2 * math.pi)
+    if (ang[2] - ang[0]) % (2 * math.pi) > sweep:      # the other way round
+        sweep -= 2 * math.pi
+    n = max(8, int(abs(sweep) * 12))
+    return [(c[0] + r * math.cos(ang[0] + sweep * i / n), c[1] + r * math.sin(ang[0] + sweep * i / n))
+            for i in range(n + 1)]
+
+
+def shape_points(g):
+    """A line or an arc of an outline as points (mm)."""
+    st = g.GetShape()
+    if st == pcbnew.SHAPE_T_SEGMENT:
+        return [vmm(g.GetStart()), vmm(g.GetEnd())]
+    if st == pcbnew.SHAPE_T_ARC:
+        return arc_points(g)
+    return []
+
+
+def dashed(d, pts, color, width, dash=22, gap=14):
+    """A dashed polyline (px)."""
+    on, left = True, dash
+    for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
+        seg = math.hypot(x1 - x0, y1 - y0)
+        t = 0.0
+        while t < seg:
+            step = min(left, seg - t)
+            if on:
+                a, b = t / seg, (t + step) / seg
+                d.line([(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a), (x0 + (x1 - x0) * b, y0 + (y1 - y0) * b)],
+                       fill=color, width=width)
+            t += step
+            left -= step
+            if left <= 1e-9:
+                on = not on
+                left = dash if on else gap
+
+
 def draw_shape(d, V, g, color, width):
     st = g.GetShape()
     if st == pcbnew.SHAPE_T_SEGMENT:
@@ -155,16 +200,7 @@ def draw_shape(d, V, g, color, width):
         a, b = V.P(cx - r, cy - r), V.P(cx + r, cy + r)
         d.ellipse([a[0], a[1], b[0], b[1]], outline=color, width=width)
     elif st == pcbnew.SHAPE_T_ARC:
-        c, s, e, m = vmm(g.GetCenter()), vmm(g.GetStart()), vmm(g.GetEnd()), vmm(g.GetArcMid())
-        r = math.hypot(s[0] - c[0], s[1] - c[1])
-        ang = [math.atan2(p[1] - c[1], p[0] - c[0]) for p in (s, e, m)]
-        sweep = (ang[1] - ang[0]) % (2 * math.pi)
-        if (ang[2] - ang[0]) % (2 * math.pi) > sweep:      # the other way round
-            sweep -= 2 * math.pi
-        n = max(8, int(abs(sweep) * 12))
-        pts = [(c[0] + r * math.cos(ang[0] + sweep * i / n), c[1] + r * math.sin(ang[0] + sweep * i / n))
-               for i in range(n + 1)]
-        d.line([V.P(*p) for p in pts], fill=color, width=width, joint='curve')
+        d.line([V.P(*p) for p in arc_points(g)], fill=color, width=width, joint='curve')
     elif st == pcbnew.SHAPE_T_POLY:
         for pts, _ in poly_points(g.GetPolyShape()):
             d.line([V.P(*p) for p in pts + pts[:1]], fill=color, width=width, joint='curve')
@@ -186,7 +222,7 @@ def draw_board(img, board, parts, V, pin1=True):
     # bodies (outlines on F.Fab) filled
     for p in parts.values():
         col = BODY_FILL.get(prefix(p.ref))
-        if col and p.fab:
+        if col and p.fab and not p.bottom:
             d.rectangle(L.R(p.body), fill=col)
     # Pads
     for p in parts.values():
@@ -214,10 +250,15 @@ def draw_board(img, board, parts, V, pin1=True):
                     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill='white', outline=(70, 70, 70) if npth else None)
                 if a != b:
                     d.line([L.P(*a), L.P(*b)], fill='white', width=int(2 * r))
-    # outlines on F.Fab
+    # outlines on F.Fab; those of the parts on the bottom side (B.Fab) dashed, over the parts on the top
     for p in parts.values():
         for g in p.fab:
-            draw_shape(d, L, g, (60, 60, 60), lw)
+            if not p.bottom:
+                draw_shape(d, L, g, (60, 60, 60), lw)
+    for p in parts.values():
+        for g in p.fab:
+            if p.bottom:
+                dashed(d, [L.P(*q) for q in shape_points(g)], BOTTOM_INK, lw)
     # board outline
     for g in edges:
         draw_shape(d, L, g, INK, max(3, lw + 1))
@@ -258,7 +299,7 @@ class Labeler:
         return x1 - x0, y1 - y0
 
     def lines(self, ref, show_value):
-        out = [(ref, self.fr)]
+        out = [(ref + (' (bottom)' if self.parts[ref].bottom else ''), self.fr)]
         if show_value and self.fv:
             out.append((self.parts[ref].value, self.fv))
         return out
@@ -281,7 +322,7 @@ class Labeler:
         h = sum(sum(f.getmetrics()) for _, f in lines) + 2 * (len(lines) - 1) + 2 * pad
         body = self.V.R(p.body)
         cx, cy = self.V.P(*p.center)
-        if inside and body[2] - body[0] > w + 10 and body[3] - body[1] > h + 10:
+        if inside and not p.bottom and body[2] - body[0] > w + 10 and body[3] - body[1] > h + 10:
             r = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
             # a label may cover the body of its own part, not its pads
             if self.free_except_body(r, ref):
@@ -294,9 +335,18 @@ class Labeler:
                 y0 = body[3] + dist if dy > 0 else (body[1] - dist - h if dy < 0 else cy - h / 2)
                 r = (x0, y0, x0 + w, y0 + h)
                 if self.free(r):
-                    self._commit(ref, r, lines, (cx, cy))       # always a leader: no doubt which part is meant
+                    self._commit(ref, r, lines, self.anchor(p, r, (cx, cy)))   # always a leader: no doubt which part
                     return
         raise RuntimeError(f'no room for the label of {ref}')
+
+    def anchor(self, p, r, centre):
+        """Where the leader ends: the centre of the part, or for a part on the bottom side the point of its outline
+        nearest to the label."""
+        if not p.bottom:
+            return centre
+        mx, my = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2
+        pts = [self.V.P(*q) for g in p.fab for q in shape_points(g)]
+        return min(pts, key=lambda q: math.hypot(q[0] - mx, q[1] - my)) if pts else centre
 
     def free_except_body(self, r, ref):
         b = self.bounds
@@ -333,10 +383,11 @@ class Labeler:
 
 
 def crowd_order(parts, refs, radius=6.0):
+    """The most crowded parts first; the parts on the bottom side last, their labels go where room is left."""
     def n(ref):
         c = parts[ref].center
         return sum(1 for q in parts.values() if q.ref != ref and math.hypot(q.center[0] - c[0], q.center[1] - c[1]) < radius)
-    return sorted(refs, key=lambda r: -n(r))
+    return sorted(refs, key=lambda r: (parts[r].bottom, -n(r)))
 
 
 # ------------------------------------------------------------------ page frame
@@ -383,11 +434,16 @@ def legend(img, x, y, size=28):
     items = [((150, 150, 150), 'Pad'), (RED, 'Pin 1 / cathode / plus'), ((212, 228, 250), 'Resistor'),
              ((250, 230, 200), 'Capacitor'), ((232, 218, 246), 'Diode'), ((215, 240, 215), 'Transistor'),
              ((226, 226, 226), 'IC'), ((210, 245, 200), 'LED'), ((248, 246, 214), 'Relay')]
+    items.append((None, 'Bottom side (dashed)'))
     for col, txt in items:
         wi = size + 12 + d.textlength(txt, font=f) + 46
         if x + wi > img.size[0] - MARGIN:
             x, y = x0, y + size + 16
-        d.rectangle([x, y + 4, x + size, y + 4 + size - 6], fill=col, outline=(70, 70, 70))
+        if col is None:
+            x1, y1 = x + size, y + 4 + size - 6
+            dashed(d, [(x, y + 4), (x1, y + 4), (x1, y1), (x, y1), (x, y + 4)], BOTTOM_INK, 3, dash=8, gap=6)
+        else:
+            d.rectangle([x, y + 4, x + size, y + 4 + size - 6], fill=col, outline=(70, 70, 70))
         d.text((x + size + 12, y), txt, font=f, fill=INK)
         x += wi
     return y + size + 14
@@ -414,7 +470,7 @@ def page_overview(board, parts, total):
         t = (pr[0] + 4, pr[1] + 4, pr[0] + 58, pr[1] + 58)
         lab.block(t)
         tags.append((tag, t))
-    refs = [r for r in parts if prefix(r) in ('J', 'K', 'SW', 'LED', 'U', 'JP') or r in ('C10', 'D20')]
+    refs = [r for r in parts if prefix(r) in ('J', 'K', 'SW', 'LED', 'U', 'JP', 'BT') or r in ('C10', 'D20')]
     below = [(0, 1), (1, 0), (-1, 0), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)]
     for r in crowd_order(parts, refs):
         lab.place(r, show_value=False, dirs=below if prefix(r) in ('SW', 'LED') else None)
@@ -426,14 +482,15 @@ def page_overview(board, parts, total):
     notes(img, [
         '!Assembly notes',
         '• Frames A and B are enlarged on page 2 (supply and logic) and page 3 (channel 1).',
-        '• All parts sit on the top side. Solder the SMD parts (0805, SOD-123, SOT-23, SOIC) first – by hand or by '
-        'JLCPCB (hardware/fab, the files *-jlcpcb-bom.csv and *-jlcpcb-cpl.csv) –, then J10, the relays K1–K8, the '
-        'buttons, the LEDs and last the RCA jacks or the wires.',
+        '• All parts sit on the top side, except the coin cell holder BT1 (dashed): it sits on the bottom side, and '
+        'its pins are soldered on the top side. Solder the SMD parts (0805, SOD-123, SOT-23, SOIC) first – by hand '
+        'or by JLCPCB (hardware/fab, the files *-jlcpcb-bom.csv and *-jlcpcb-cpl.csv) –, then J10, the relays K1–K8, '
+        'the buttons, the LEDs, BT1 and last the RCA jacks or the wires.',
         '• J1–J9: either the board jack RCJ-047 OR a 75 Ohm coax cable to a panel jack (mounted insulated) on the '
         'solder points SIG/GND – not both.',
         '• Controls: direct select buttons SW1–SW8 and/or NEXT (SW9); either or both can be fitted.',
-        '• Red pads: pin 1 (IC, transistor, relay), cathode (diode, LED – square pad), plus (electrolytic C10). '
-        'Fit the relays with their mark (pin 1) at the red pad.',
+        '• Red pads: pin 1 (IC, transistor, relay, BAT54C), cathode (diode, LED – square pad), plus (electrolytic '
+        'C10, coin cell holder BT1). Fit the relays with their mark (pin 1) at the red pad.',
         '• JP1 (solder jumper) normally stays open, so that the logic stays isolated from the output. Closing it '
         'ties the logic GND to the ground of the output J9.',
     ], y + 20, size=31)
@@ -516,8 +573,8 @@ def page_bom(parts, total):
         '• The LCSC numbers are for the assembly at JLCPCB (SMD only, top side): hardware/fab, the files '
         '*-jlcpcb-bom.csv and *-jlcpcb-cpl.csv. Check stock and the basic/extended status before ordering, and the '
         'rotations in JLC\'s placement preview.',
-        '• Through-hole parts (relays HB2E-DC24V, RCA jacks, buttons, LEDs, barrel jack): buy them and solder them '
-        'in yourself.',
+        '• Through-hole parts (relays HB2E-DC24V, RCA jacks, buttons, LEDs, barrel jack, coin cell holder with a '
+        'CR2032): buy them and solder them in yourself.',
     ], y + 40, size=30)
     return img
 
@@ -527,11 +584,15 @@ def build(pcb_path, out_pdf):
     total = 4
     p1 = page_overview(board, parts, total)
     refs_a = [r for r in ('J10', 'D20', 'C10', 'U10', 'C11', 'C12', 'U1', 'U2', 'U3', 'U4', 'C1', 'C2', 'C3', 'C4',
-                          'R20', 'C20', 'R21', 'D21', 'R22', 'R23', 'C21', 'D22', 'SW9', 'JP1')]
+                          'R20', 'C20', 'R21', 'D21', 'R22', 'R23', 'C21', 'D22', 'SW9', 'JP1',
+                          'BT1', 'R24', 'D23', 'R25', 'D24', 'R26')]
     refs_a += [f'RP{k}' for k in range(1, D.N_CH + 1)]
     p2 = detail_page(board, parts, total, 2, 'Detail A – supply and logic',
-                     'Regulator, clock and reset, U1–U4, pull-ups RP1–RP8 of the buttons', WIN_A, refs_a, [
+                     'Regulator, clock and reset, U1–U4, coin cell BT1, pull-ups RP1–RP8 of the buttons', WIN_A,
+                     refs_a, [
                          '• RP1–RP8 belong to the buttons SW1–SW8 (RPk to SWk).',
+                         '• BT1 (dashed): the holder sits on the bottom side, its pins are soldered on the top side. '
+                         'The CR2032 goes in with its + side away from the board.',
                          '• U1–U4: pin 1 (red) at the notch or dot of the IC. D20 (SS14): cathode band to the red pad.',
                          '• C10 (electrolytic 47 µF/35 V): plus to the red pad.',
                      ])

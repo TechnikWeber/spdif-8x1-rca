@@ -15,18 +15,22 @@ and how to order it: [README](../README.md).
 | `fab/spdif-8x1-rca-v1.0-gerbers.zip`, `fab/gerbers/` | Gerbers and drill files for JLCPCB, zipped and unpacked |
 | `fab/spdif-8x1-rca-jlcpcb-bom.csv`, `fab/spdif-8x1-rca-jlcpcb-cpl.csv` | SMD assembly at JLCPCB, top side: parts with their LCSC numbers, and their placement |
 | `lib/spdif-8x1-rca.kicad_sym` | symbol of the relay HB2E (made from KiCad's Omron G5V-2) |
-| `lib/spdif-8x1-rca.pretty/` | footprints of the relay HB2E and of the RCA jack (series RCJ-04) with its two wire pads |
-| `lib/spdif-8x1-rca.3dshapes/` | 3D models (VRML) of the relay, the orange jack RCJ-047 and the barrel jack J10 |
+| `lib/spdif-8x1-rca.pretty/` | footprints of the relay HB2E, of the RCA jack (series RCJ-04) with its two wire pads, and of the coin cell holder Würth 79528211 |
+| `lib/spdif-8x1-rca.3dshapes/` | 3D models: the relay and the orange jack RCJ-047 (VRML, from `models3d.py`), and Würth's STEP models of the barrel jack J10 and of the coin cell holder BT1 |
 | `tools/` | the scripts (MIT) |
+
+The STEP models `BarrelJack_Wuerth_6941xx301002.step` and `BatteryHolder_Wuerth_79528211_1x2032.step` come from
+Würth Elektronik (www.we-online.com). They stay Würth's: the licence of this project does not cover them.
 
 ## Design
 
 ### Board
 
-- 179.5 × 63 mm, 2 layers, 1.6 mm FR4, 1 oz copper; all parts on the top. Four M3 holes without copper.
+- 179.5 × 63 mm, 2 layers, 1.6 mm FR4, 1 oz copper; all parts on the top except the coin cell holder BT1, which
+  sits on the bottom under the supply and stands 8.4 mm below the board. Four M3 holes without copper.
 - Silkscreen on the top: the jacks, the supply (24 V DC and the sign of its polarity), JP1, the buttons and a
   title block between the transistors and the buttons. The back carries the revision, the address of the
-  repository and the licence (`REVISION`, `REPO_URL` and `LICENSE` in design.py).
+  repository and the licence (`REVISION`, `REPO_URL` and `LICENSE` in design.py), and BT1 with its cell.
 - Back edge: inputs J1–J8 and output J9 at a pitch of 15 mm, the 24 V barrel jack J10 at the left. Front edge:
   buttons SW1–SW8, each with its LED, and NEXT (SW9) at the left.
 - Buttons: Würth WS-TATU 431256031726 (260 gf) on KiCad's footprint of the C&K PTS645VL31-2 LFS, which has the
@@ -59,8 +63,12 @@ and how to order it: [README](../README.md).
   - Direct select: /GS of U1 is low, U2 (74HC161) loads the code.
   - NEXT: U2 counts on, 1 → 2 → … → 8 → 1 (its Q3 stays unused).
 - U3 (74HC238) switches exactly one of Y1–Y8 high: transistor Qk (MMBT3904) turns relay Kk on, LEDk lights.
-- Power-on reset (R23/C21, U4B/U4C): the counter starts at 0, which is input 1. During the reset U3 is disabled
-  and no relay is on.
+- U2 and U3 run from VBK: from the 5 V through D23 (BAT54C), or from the coin cell BT1 (CR2032) through R24
+  (1 kΩ, which limits a current into the cell should D23 fail). So U2 keeps the selected input while the power is
+  off; without a cell it starts with a random input. /CLR of U2 stays high.
+- Power-on reset (R23/C21, U4B/U4C), about 0.3 s: U3 is disabled and no relay is on, and D24 holds the clock of
+  U2 low (R25/D24: the clock AND the reset) until the clock RC R20/C20 has settled, so that switching on does not
+  step the counter. R26 keeps U3 off while U4 has no supply.
 
 ### Supply
 
@@ -85,7 +93,7 @@ $py = "C:\Program Files\KiCad\10.0\bin\python.exe"
 |---|---|
 | `design.py` | the data of the design: parts, nets, placement, paths |
 | `gen_libs.py` | the symbol and the footprints in `lib/`, with the 3D models of `models3d.py` |
-| `models3d.py` | simple 3D models of the relay HB2E, the jack RCJ-047 and the barrel jack WR-DC, after their datasheets |
+| `models3d.py` | simple 3D models of the relay HB2E and the jack RCJ-047, after their datasheets (J10 and BT1 have Würth's STEP models) |
 | `gen_sch.py` | the schematic, drawn from design.py; compares its netlist (from kicad-cli) with design.py |
 | `gen_pcb.py` | the board: outline, placement, the 75 Ω lines, routing of the logic (`router.py`, `autoroute.py`), zones, silkscreen, the project file with its rules and the library tables |
 | `pcbkit.py`, `sexpr.py` | helpers for pcbnew and for KiCad's file format |

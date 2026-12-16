@@ -465,6 +465,35 @@ def logic_section(s):
         s.place(ref, 182.88 + 12.7 * n, 132.08)
 
 
+def backup_section(s):
+    s.frame(241.3, 116.84, 368.3, 177.8, 'Keeping the input while the power is off (coin cell)')
+    # supply of U2/U3: +5V or the cell
+    s.place('D23', 287.02, 133.35)
+    s.place('R24', 303.53, 133.35, 270)
+    s.place('BT1', 314.96, 140.97)
+    s.pin_power('D23', 1, bend=True)
+    s.wire(s.P('D23', 2), s.P('R24', 2))
+    s.label('BATR', 295.91, 133.35)
+    s.wire(s.P('R24', 1), (314.96, 133.35), s.P('BT1', 1))
+    s.label('BAT', 308.61, 133.35)
+    s.wire(s.P('D23', 3), (287.02, 143.51))
+    s.label('VBK', 287.02, 143.51, 270)
+    s.wire((287.02, 140.97), (292.1, 140.97))
+    s.pwr_flag(292.1, 140.97, 'down')
+    # clock of U2, held low during the reset
+    s.place('R25', 264.16, 154.94, 90)
+    s.place('D24', 281.94, 154.94)
+    s.place('R26', 294.64, 166.37)
+    s.wire(s.P('R25', 2), s.P('D24', 1))
+    s.label('CLKG', 269.24, 154.94)
+    s.wire(s.P('D24', 3), (281.94, 162.56), s.P('R26', 1))
+    s.label('RSTn', 284.48, 162.56)
+    s.text('U2 and U3 run from VBK: from +5 V through D23, or from\n'
+           'the coin cell BT1 through R24, so U2 keeps the selected\n'
+           'input while the power is off. During the power-on reset\n'
+           'D24 holds the clock of U2 low, and U3 stays off.', 304.8, 153.67)
+
+
 def output_section(s):
     s.frame(375.92, 22.86, 441.96, 76.2, 'Output, ground option')
     s.place('J9', 400.05, 40.64)
@@ -522,8 +551,10 @@ NOTES = """HOW IT WORKS
   NEXT: U2 counts on, 1-2-...-8-1 (Q3 stays unused).
 - U3 (74HC238) switches exactly one of Y1..Y8 high -> transistor Qk turns
   relay Kk on, LEDk lights.
-- Power-on reset (R23/C21, U4B/U4C): counter = 0 -> channel 1. During the
-  reset U3 is disabled and no relay is on.
+- U2 and U3 run from VBK, +5 V or the coin cell BT1: U2 keeps the selected
+  input while the power is off (without a cell it starts at a random one).
+- Power-on reset (R23/C21, U4B/U4C), about 0.3 s: U3 is disabled, no relay
+  is on, and D24 holds the clock of U2 low until C20 has charged.
 
 SIGNAL PATH (75 OHM)
 - Relay Kk, pole B: INk -> OUT.  Pole A: shield SHk -> GND_OUT.
@@ -541,6 +572,7 @@ def build():
     clock_section(s)
     logic_section(s)
     output_section(s)
+    backup_section(s)
     s.text(NOTES, 378.46, 86.36, size=1.5)
     for i in range(D.N_CH):
         channel(s, i + 1, 30.48 + 139.7 * (i % 4), 180.34 + 91.44 * (i // 4))

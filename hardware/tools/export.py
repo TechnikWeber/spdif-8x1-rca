@@ -152,9 +152,10 @@ def docs():
     first = pages[0].convert('RGB')
     first.resize((1600, round(first.height * 1600 / first.width)), assembly.Image.LANCZOS).save(
         D.IMG_DIR / f'{NAME}-assembly.png', optimize=True)
-    # Print at 1:1 (pads sketched, holes at their real size) to hold the parts against. KiCad centres the board
-    # only at a scale other than 1, hence 0.99999 (2 um over 180 mm).
-    run('pcb', 'export', 'pdf', '--layers', 'F.Fab,Edge.Cuts', '--mode-single', '--scale', '0.99999', '--sp', '--ev',
+    # Print at 1:1 (pads sketched, holes at their real size) to hold the parts against, with the outline of the
+    # coin cell holder on the bottom (B.Fab). KiCad centres the board only at a scale other than 1, hence 0.99999
+    # (2 um over 180 mm).
+    run('pcb', 'export', 'pdf', '--layers', 'F.Fab,B.Fab,Edge.Cuts', '--mode-single', '--scale', '0.99999', '--sp', '--ev',
         '--black-and-white', '--drill-shape-opt', '2', '--include-border-title',
         '-o', os.path.join(BOARD, f'{NAME}-print-1to1.pdf'), PCB)
 

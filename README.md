@@ -38,12 +38,13 @@ and hide the RCA jacks to see their footprints and the wire pads.
 - Every input has its own relay. Only the selected input reaches the output, with its signal **and** its ground.
   The others are terminated with 75 Ω and stay isolated from each other, from the output and from the logic, so
   the switch makes no ground loops between the sources.
-- Discrete 74HC logic: no microcontroller and no firmware. After power-on, input 1 is selected.
+- Discrete 74HC logic: no microcontroller and no firmware. A coin cell (CR2032) keeps the selected input while
+  the power is off, so the switch comes back on with it.
 - Either or both ways of control can be fitted: eight direct select buttons, or one NEXT button that steps
   1 → 2 → … → 8 → 1.
 - 24 V DC from a plug-in supply (barrel jack 5.5/2.1 mm, centre positive), about 30 mA.
-- Board 179.5 × 63 mm, two layers, all parts on the top. JLCPCB can fit the SMD parts; the relays, jacks, buttons
-  and LEDs are through-hole.
+- Board 179.5 × 63 mm, two layers, all parts on the top except the holder of the coin cell, which sits on the
+  bottom. JLCPCB can fit the SMD parts; the relays, jacks, buttons, LEDs and the holder are through-hole.
 - Each jack can be a board-mounted RCA jack (Same Sky RCJ-047, orange: the usual colour of digital audio on coax) or
   a panel jack on a short coax cable, soldered to
   two pads (SIG, GND) between the jack and its relay.
@@ -52,8 +53,8 @@ and hide the RCA jacks to see their footprints and the wire pads.
 
 Rev 1.0 is designed and routed in KiCad 10. ERC and DRC (with schematic parity) report nothing; the workflow
 [hardware.yml](.github/workflows/hardware.yml) checks both on every change. **It has not been ordered or built
-yet.** The footprints of the relay and the RCA jack were drawn from their datasheets, and the rotations in the
-placement file for JLCPCB are the usual corrections, not yet checked on a real order: see
+yet.** The footprints of the relay, the RCA jack and the coin cell holder were drawn from their datasheets, and
+the rotations in the placement file for JLCPCB are the usual corrections, not yet checked on a real order: see
 [Before ordering](#before-ordering).
 
 ## How it works
@@ -69,9 +70,11 @@ with 1.5 mm gaps on 1.6 mm FR4, which gives 75 Ω with the εr of about 4.5 of J
 **Control.** U1 (74HC148, priority encoder) turns a pressed direct select button into a three-bit code, which U2
 (74HC161, counter) loads; the NEXT button makes U2 count on instead. U3 (74HC238, one of eight) switches one of its
 outputs high: that lights the LED of the input and, through a transistor (MMBT3904, open collector), turns on its
-relay. U4 (74HC14, Schmitt trigger) makes a debounced clock from every press, and the power-on reset that selects
-input 1; during the reset no relay is on. The 24 V come in through a diode against reverse polarity; a 78L05 makes the 5 V of the
-logic.
+relay. U4 (74HC14, Schmitt trigger) makes a debounced clock from every press, and a power-on reset during which no
+relay is on. U2 and U3 run from the 5 V through a Schottky diode, or from a CR2032 coin cell while the power is off:
+U2 keeps the selected input, and the reset holds its clock low until the clock has settled, so that switching on
+does not step it on. Without a cell the switch starts with a random input. The 24 V come in through a diode against
+reverse polarity; a 78L05 makes the 5 V of the logic.
 
 **Isolation.** Every input has its own ground island around its jack, on both layers. The solder jumper JP1 can tie
 the ground of the logic to the ground of the output; it is open by default. The four M3 mounting holes have no
@@ -91,11 +94,12 @@ the front.*
 
 ![The board from above, without perspective](docs/images/spdif-8x1-rca-3d-top.png)
 
-![The bottom of the board, seen from below: no parts, the ground islands of the jacks and the control lines](docs/images/spdif-8x1-rca-3d-bottom.png)
+![The bottom of the board, seen from below: the coin cell holder at the right, the ground islands of the jacks and the control lines](docs/images/spdif-8x1-rca-3d-bottom.png)
 
-*From above and from below. All parts are on the top; the wire pads SIG and GND sit between each jack and its
-relay. The silkscreen names the supply (24 V DC, centre positive) and carries a title block in front of the
-buttons; the back carries the revision, the address of this repository and the licence.*
+*From above and from below. All parts are on the top except the holder of the coin cell, which sits on the bottom
+under the supply; the wire pads SIG and GND sit between each jack and its relay. The silkscreen names the supply
+(24 V DC, centre positive) and carries a title block in front of the buttons; the back carries the revision, the
+address of this repository and the licence.*
 
 ![Page 1 of the assembly drawing: overview of the board with every reference](docs/images/spdif-8x1-rca-assembly.png)
 
@@ -119,6 +123,7 @@ logic and one channel, page 4 is the bill of materials.*
    - up to 9 × button Würth 431256031726 (WS-TATU, 6 × 6 mm, right angle, 260 gf), or the C&K PTS645VL31-2 LFS
    - 8 × LED 3 mm, mounted lying
    - 1 × barrel jack Würth 694106301002 (WR-DC, for plugs 5.5/2.1 mm)
+   - 1 × coin cell holder Würth 79528211 (WA-BCPH), fitted on the bottom, and a CR2032 cell
 
 The complete list is the [BOM](hardware/spdif-8x1-rca/spdif-8x1-rca-bom.csv), also on page 4 of the assembly drawing.
 
@@ -127,15 +132,19 @@ and 9 $ customs for a delivery to Germany, 28 $ in all. One board thus costs 2 $
 
 ### Before ordering
 
-- **Own footprints:** the relay HB2E and the RCA jack (series RCJ-04) were drawn from their datasheets and have not been tried
-  with real parts. Print [`spdif-8x1-rca-print-1to1.pdf`](hardware/spdif-8x1-rca/spdif-8x1-rca-print-1to1.pdf) at
-  actual size (A4 landscape) and hold a relay and a jack against it.
+- **Own footprints:** the relay HB2E, the RCA jack (series RCJ-04) and the holder of the coin cell were drawn from
+  their datasheets and have not been tried with real parts; Würth's 3D model of the holder fits its footprint. Print
+  [`spdif-8x1-rca-print-1to1.pdf`](hardware/spdif-8x1-rca/spdif-8x1-rca-print-1to1.pdf) at actual size (A4
+  landscape) and hold a relay and a jack against it.
 - **Rotations at JLCPCB:** the placement file carries the usual corrections from KiBot's table (SOIC +270°; SOT-23,
-  SOT-89 and the electrolytic capacitor +180°). In JLCPCB's placement preview, check pin 1 of U1–U4, U10 and
-  Q1–Q8 and the polarity of the diodes and of C10.
-- **Enclosure:** inside at least about 182 × 66 mm and 22 mm high; the relays stand 15.7 mm above the board. The
-  size was planned as about twice the enclosure of a bought 4x1 switch (95 × 47 × 15.5 mm), whose height is not
-  enough here.
+  SOT-89 and the electrolytic capacitor +180°). In JLCPCB's placement preview, check pin 1 of U1–U4, U10,
+  Q1–Q8, D23 and D24 and the polarity of the other diodes and of C10.
+- **Enclosure:** inside at least about 182 × 66 mm and 28 mm high: the relays stand 15.7 mm above the board and
+  the holder of the coin cell 8.4 mm below it, so the board needs standoffs of at least 10 mm. The size was planned
+  as about twice the enclosure of a bought 4x1 switch (95 × 47 × 15.5 mm), whose height is not enough here.
+- **Coin cell:** while the power is off, U2, U3 and the leakage of D23 draw typically well under 1 µA from the
+  CR2032 (the datasheets allow up to about 20 µA at room temperature). Without the cell, or after changing it while
+  the power is off, the switch starts with a random input; changed while the switch is on, the cell keeps the input.
 - **Metal enclosure:** the sleeves of the jacks must not touch the back panel (holes larger than 8.3 mm, or
   insulated panel jacks); otherwise the enclosure joins the grounds of the inputs and the isolation is gone.
 - **JP1:** leave it open, so that the logic stays isolated from the audio. Closed, it ties the ground of the logic
@@ -149,7 +158,7 @@ and 9 $ customs for a delivery to Germany, 28 $ in all. One board thus costs 2 $
 
 ```
 hardware/spdif-8x1-rca/   KiCad 10 project: schematic, board, schematic PDF, assembly drawing, 1:1 print, BOM
-hardware/lib/             own symbol (HB2E), footprints (HB2E, RCA jack or cable), 3D models (also of the DC jack)
+hardware/lib/             own symbol (HB2E), footprints (HB2E, RCA jack or cable, coin cell holder), 3D models
 hardware/fab/             Gerbers (zip) and the BOM and placement files for JLCPCB
 hardware/tools/           the Python scripts that generate all of the above — MIT
 docs/images/              the pictures of this README
@@ -181,6 +190,7 @@ them again. More in [hardware/README.md](hardware/README.md).
 - Panasonic HB relays, datasheet: https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Generelle/RELAY2.pdf
 - Same Sky RCJ-04 RCA jacks, datasheet: https://www.sameskydevices.com/product/resource/rcj-04.pdf; RCJ-047
   (orange) at LCSC: C4992210
+- Würth WA-BCPH 79528211 coin cell holder, datasheet: https://www.we-online.com/components/products/datasheet/79528211.pdf
 - Rotation corrections for JLCPCB: `DEFAULT_ROTATIONS` in KiBot,
   https://github.com/INTI-CMNB/KiBot/blob/master/kibot/misc.py
 - The LCSC numbers of all SMD parts are in the [BOM](hardware/spdif-8x1-rca/spdif-8x1-rca-bom.csv).
@@ -197,6 +207,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 - Documents, figures and this README: [CC BY 4.0](docs/LICENSE)
 - [three.js](https://threejs.org/) in [`web/lib/three/`](web/lib/three/), which the 3D view uses: © the three.js
   authors, [MIT](web/lib/three/LICENSE)
+- The STEP models of the barrel jack and of the coin cell holder in
+  [`hardware/lib/spdif-8x1-rca.3dshapes/`](hardware/lib/spdif-8x1-rca.3dshapes/) come from
+  [Würth Elektronik](https://www.we-online.com). They stay Würth's: the licences above do not cover them.
 
 ## Disclaimer
 

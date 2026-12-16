@@ -1,4 +1,5 @@
-"""Simple 3D models (VRML 2.0) of the three parts that have none in the KiCad library, after their datasheets.
+"""Simple 3D models (VRML 2.0) of the two parts that have none in the KiCad library, after their datasheets, and the
+names of the two STEP models of Würth Elektronik in the same folder.
 
     python gen_libs.py          # writes them together with the footprints
 
@@ -8,10 +9,9 @@
   orange body
   10.0 x 10.0 mm, 13.0 mm high with a 4.0 mm groove along its top, standing on two front feet 1.5 mm high; nickel
   sleeve of 8.3 mm, 9.5 mm long, its axis 8.0 mm over the board; centre contact in a 3.3 mm hole.
-- BarrelJack_Wuerth_6941xx301002.wrl: the barrel jack J10, Würth WR-DC 694106301002 (datasheet revision 002.000 of
-  2025-12-19), for KiCad's footprint of that name, which has no model in KiCad's library: black body 9.0 mm wide,
-  10.7 mm high and 14.5 mm long, a square front block 3.5 mm deep with the opening of 6.4 mm, its axis 6.4 mm over
-  the board, a round back; centre pin 2.0 mm; pins 3.9 mm below the board.
+- BarrelJack_Wuerth_6941xx301002.step (WRDC) and BatteryHolder_Wuerth_79528211_1x2032.step (HOLDER) are Würth's own
+  models, not generated: the barrel jack J10 as on OpenShortWave, the coin cell holder BT1. Their offsets and rotations
+  are in gen_pcb.py (OWN3D) and gen_libs.py (holder()).
 
 The frame is that of the footprints: x to the right, VRML y up the footprint (footprint -y), z up from the board.
 Units of KiCad's VRML: 0.1 inch (UNIT).
@@ -23,10 +23,10 @@ import design as D
 UNIT = 2.54                 # mm per VRML unit
 HB2E = 'Relay_DPDT_Panasonic_HB2E.wrl'
 RCA = 'RCA_SameSky_RCJ-047_Horizontal.wrl'
-WRDC = 'BarrelJack_Wuerth_6941xx301002.wrl'
+WRDC = 'BarrelJack_Wuerth_6941xx301002.step'          # Würth's models (see above)
+HOLDER = 'BatteryHolder_Wuerth_79528211_1x2032.step'
 
 WHITE = (0.90, 0.89, 0.85)
-BLACK = (0.10, 0.10, 0.11)
 ORANGE = (0.93, 0.40, 0.04)  # RCJ-047: orange, the colour of digital audio on coax
 HOLE = (0.03, 0.03, 0.03)
 NICKEL = (0.55, 0.56, 0.58)
@@ -110,28 +110,9 @@ def rca():
             shape(*pins, TIN, spec=0.5, shine=0.5)]
 
 
-def wrdc():
-    """Origin at pin 1 (centre contact, at the back) as in the footprint; the opening points to footprint +y (VRML
-    -y), its front face 13.5 mm in front of pin 1. Pin 2 (sleeve) 7.7 mm and pin 3 (switch, on the side at x = 4.8)
-    10.55 mm behind the front face."""
-    zc, front = 6.4, -13.5
-    block = cbox(-4.5, 4.5, front, front + 3.5, 0.0, 10.7, 0.4)               # square front block
-    body = merge([box(-4.5, 4.5, front + 3.5, -1.7, 0.0, 6.2),                 # back part: flat sides, round top
-                  revolve([(0.0, front + 3.5), (4.5, front + 3.5), (4.5, -1.7), (0.0, -1.7)], 6.2)])
-    back = merge([box(-3.85, 3.85, -1.7, -0.3, 0.0, 10.3), box(-3.85, 3.85, -0.3, 1.0, 0.0, 3.4)])
-    hole = revolve([(0.0, front - 0.02), (3.2, front - 0.02), (3.2, front), (0.0, front)], zc)
-    pin = revolve([(0.0, front - 0.04), (1.0, front - 0.04), (1.0, front - 0.02), (0.0, front - 0.02)], zc, 24)
-    pins = merge([box(-1.5, 1.5, -0.25, 0.25, -3.9, 0.5), box(-1.3, 1.3, -5.8 - 0.25, -5.8 + 0.25, -3.9, 0.5),
-                  box(4.6, 5.0, -2.95 - 1.3, -2.95 + 1.3, -3.9, 4.2)])
-    return ['#VRML V2.0 utf8\n', '# Wuerth WR-DC 694106301002 barrel jack (hardware/tools/models3d.py)\n',
-            shape(*block, BLACK, spec=0.15, shine=0.3), shape(*body, BLACK, spec=0.15, shine=0.3),
-            shape(*back, BLACK, spec=0.15, shine=0.3), shape(*hole, HOLE, spec=0.0, shine=0.0),
-            shape(*pin, NICKEL, spec=0.6, shine=0.6), shape(*pins, TIN, spec=0.5, shine=0.5)]
-
-
 def write():
     D.SHAPES.mkdir(parents=True, exist_ok=True)
-    for name, parts in ((HB2E, relay()), (RCA, rca()), (WRDC, wrdc())):
+    for name, parts in ((HB2E, relay()), (RCA, rca())):
         (D.SHAPES / name).write_text(''.join(parts), encoding='utf-8', newline='\n')
         print('3D model', name)
 
@@ -141,10 +122,12 @@ def model_path(name):
     return f'${{KIPRJMOD}}/../lib/{D.SHAPES.name}/{name}'
 
 
-def model_entry(name):
-    """The (model ...) of a footprint."""
+def model_entry(name, offset=(0, 0, 0), rotate=(0, 0, 0)):
+    """The (model ...) of a footprint; offset in mm (y up the footprint), rotation in degrees."""
+    o = ' '.join(f'{v:g}' for v in offset)
+    r = ' '.join(f'{v:g}' for v in rotate)
     return (f'\t(model "{model_path(name)}"\n'
-            '\t\t(offset (xyz 0 0 0))\n\t\t(scale (xyz 1 1 1))\n\t\t(rotate (xyz 0 0 0))\n\t)\n')
+            f'\t\t(offset (xyz {o}))\n\t\t(scale (xyz 1 1 1))\n\t\t(rotate (xyz {r}))\n\t)\n')
 
 
 if __name__ == '__main__':

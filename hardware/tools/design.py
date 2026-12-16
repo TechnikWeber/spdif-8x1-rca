@@ -170,13 +170,13 @@ add('U1', '74HC148', '74xx:74LS148', FP_SOIC16,
     None, mpn='SN74HC148DR', lcsc='C6819', desc='8-to-3 priority encoder',
     datasheet='https://www.ti.com/lit/gpn/sn74hc148')
 add('U2', '74HC161', '74xx:74LS161', FP_SOIC16,
-    {'1': '/RSTn', '2': '/CLK', '3': '/A0n', '4': '/A1n', '5': '/A2n', '6': 'GND', '7': '+5V', '8': 'GND',
-     '9': '/GSn', '10': '+5V', '11': None, '12': '/Q2', '13': '/Q1', '14': '/Q0', '15': None, '16': '+5V'},
+    {'1': '/VBK', '2': '/CLKG', '3': '/A0n', '4': '/A1n', '5': '/A2n', '6': 'GND', '7': '+5V', '8': 'GND',
+     '9': '/GSn', '10': '+5V', '11': None, '12': '/Q2', '13': '/Q1', '14': '/Q0', '15': None, '16': '/VBK'},
     None, mpn='74HC161D,653', lcsc='C5610', desc='4-bit counter, synchronous load',
     datasheet='https://www.ti.com/lit/gpn/sn74hc161')
 add('U3', '74HC238', '74xx:74HC238', FP_SOIC16,
     {'1': '/Q0', '2': '/Q1', '3': '/Q2', '4': 'GND', '5': 'GND', '6': '/RSTn', '7': '/Y8', '8': 'GND',
-     '9': '/Y7', '10': '/Y6', '11': '/Y5', '12': '/Y4', '13': '/Y3', '14': '/Y2', '15': '/Y1', '16': '+5V'},
+     '9': '/Y7', '10': '/Y6', '11': '/Y5', '12': '/Y4', '13': '/Y3', '14': '/Y2', '15': '/Y1', '16': '/VBK'},
     None, mpn='74HC238D,653', lcsc='C5620', desc='3-to-8 decoder (one of eight, active high)')
 add('U4', '74HC14', '74xx:74HC14', FP_SOIC14,
     {'1': '/VC', '2': '/CLK', '3': '/VR', '4': '/RST', '5': '/RST', '6': '/RSTn', '7': 'GND',
@@ -191,17 +191,37 @@ for ref, val, pins, desc in [
         lcsc={'100k': 'C17407', '1k': 'C17513', '10k': 'C17414'}[val], desc=desc)
 add('C20', '1u', 'Device:C', FP_C, {'1': '/VC', '2': 'GND'}, None,
     mpn='CL21B105KBFNNNE (0805 1uF 50V X7R)', lcsc='C28323', desc='Clock RC (debounce)')
-add('C21', '1u', 'Device:C', FP_C, {'1': '/VR', '2': 'GND'}, None,
-    mpn='CL21B105KBFNNNE (0805 1uF 50V X7R)', lcsc='C28323', desc='Power-on reset')
+add('C21', '4u7', 'Device:C', FP_C, {'1': '/VR', '2': 'GND'}, None,
+    mpn='CL21A475KAQNNNE (0805 4.7uF 25V X5R)', lcsc='C1779', desc='Power-on reset, longer than the clock RC')
 add('D21', '1N4148W', 'Diode:1N4148W', 'Diode_SMD:D_SOD-123', {'1': '/GSn', '2': '/DGS'}, None,
     mpn='1N4148W', lcsc='C81598', desc='Decouples /GS')
 add('D22', '1N4148W', 'Diode:1N4148W', 'Diode_SMD:D_SOD-123', {'1': '+5V', '2': '/VR'}, None,
     mpn='1N4148W', lcsc='C81598', desc='Fast discharge of the power-on reset')
 add('SW9', 'NEXT', 'Switch:SW_Push', FP_SW, {'1': '/NXT', '2': 'GND'}, None,
     mpn=SW_MPN, lcsc='', desc='Next input, 1-2-...-8-1 (optional)')
-for ref in ['C1', 'C2', 'C3', 'C4']:
-    add(ref, '100n', 'Device:C', FP_C, {'1': '+5V', '2': 'GND'}, None,
+for ref, net in [('C1', '+5V'), ('C2', '/VBK'), ('C3', '/VBK'), ('C4', '+5V')]:
+    add(ref, '100n', 'Device:C', FP_C, {'1': net, '2': 'GND'}, None,
         mpn='0805 100nF 50V X7R', lcsc='C49678', desc='Decoupling')
+
+# ---- keeping the selected input while the power is off -------------------------------------------------------
+# U2 (the selected input) and U3 run from /VBK: +5V through D23, or the coin cell BT1 through R24, which limits a
+# current into the cell should D23 fail. The power-on reset no longer clears U2: it holds U3 off, and through R25/D24
+# the clock of U2 low, until the clock RC (R20/C20, 0.1 s) has settled: with C21 = 4.7 uF its time constant is
+# about five times as long. R26 keeps U3 off while U4 has no supply.
+add('BT1', 'CR2032', 'Device:Battery_Cell', LIB + ':BatteryHolder_Wuerth_79528211_1x2032', {'1': '/BAT', '2': 'GND'},
+    None, mpn='Würth 79528211 (WA-BCPH, THT, on the bottom side) with a CR2032 cell', lcsc='',
+    desc='Keeps the selected input while the power is off',
+    datasheet='https://www.we-online.com/components/products/datasheet/79528211.pdf')
+add('R24', '1k', 'Device:R', FP_R, {'1': '/BAT', '2': '/BATR'}, None, mpn='0805 1k 1%', lcsc='C17513',
+    desc='Limits a current into the coin cell')
+add('D23', 'BAT54C', 'Diode:BAT54C', 'Package_TO_SOT_SMD:SOT-23', {'1': '+5V', '2': '/BATR', '3': '/VBK'}, None,
+    mpn='BAT54C', lcsc='C2135', desc='Supply of U2 and U3: +5 V or the coin cell')
+add('R25', '4k7', 'Device:R', FP_R, {'1': '/CLK', '2': '/CLKG'}, None, mpn='0805 4k7 1%', lcsc='C17673',
+    desc='Clock of U2')
+add('D24', 'BAT54C', 'Diode:BAT54C', 'Package_TO_SOT_SMD:SOT-23', {'1': '/CLKG', '2': None, '3': '/RSTn'}, None,
+    mpn='BAT54C', lcsc='C2135', desc='Holds the clock of U2 low during the reset (one diode used)')
+add('R26', '100k', 'Device:R', FP_R, {'1': '/RSTn', '2': 'GND'}, None, mpn='0805 100k 1%', lcsc='C17407',
+    desc='Keeps U3 off while U4 has no supply')
 
 # ---- supply ---------------------------------------------------------------
 add('J10', '24V DC', 'Connector:Barrel_Jack_Switch', 'Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002',
