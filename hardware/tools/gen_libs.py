@@ -3,7 +3,7 @@
 - spdif-8x1-rca.pretty/Relay_DPDT_Panasonic_HB2E.kicad_mod
 - spdif-8x1-rca.pretty/RCA_RCJ-04x_or_Wire.kicad_mod
 - spdif-8x1-rca.kicad_sym: the symbol HB2E, made from the Omron G5V-2 symbol of the KiCad library
-- spdif-8x1-rca.3dshapes: the 3D models of both footprints (models3d.py)
+- spdif-8x1-rca.3dshapes: the 3D models of both footprints and of the barrel jack J10 (models3d.py)
 
     python gen_libs.py          # with KiCad's Python, see hardware/README.md
 """

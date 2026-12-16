@@ -3052,7 +3052,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_BarrelJack:BarrelJack_Horizontal"
+			"Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002"
 			(at 29.21 41.656 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3079,7 +3079,7 @@
 		)
 		(property
 			"MPN"
-			"DC-005 barrel jack 5.5/2.1 mm (centre positive)"
+			"Würth 694106301002 (WR-DC, 2.0 mm pin, for plugs 5.5/2.1 mm, centre positive)"
 			(at 27.94 40.64 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -4499,7 +4499,7 @@
 		)
 		(property
 			"MPN"
-			"C&K PTS645VL31-2 LFS (or compatible)"
+			"Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)"
 			(at 78.74 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7041,7 +7041,7 @@
 		)
 		(property
 			"MPN"
-			"C&K PTS645VL31-2 LFS (or a compatible 6x6 mm right-angle switch)"
+			"Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)"
 			(at 129.54 210.82 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7966,7 +7966,7 @@
 		)
 		(property
 			"MPN"
-			"C&K PTS645VL31-2 LFS (or a compatible 6x6 mm right-angle switch)"
+			"Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)"
 			(at 269.24 210.82 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8891,7 +8891,7 @@
 		)
 		(property
 			"MPN"
-			"C&K PTS645VL31-2 LFS (or a compatible 6x6 mm right-angle switch)"
+			"Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)"
 			(at 408.94 210.82 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -9816,7 +9816,7 @@
 		)
 		(property
 			"MPN"
-			"C&K PTS645VL31-2 LFS (or a compatible 6x6 mm right-angle switch)"
+			"Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)"
 			(at 548.64 210.82 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -10741,7 +10741,7 @@
 		)
 		(property
 			"MPN"
-			"C&K PTS645VL31-2 LFS (or a compatible 6x6 mm right-angle switch)"
+			"Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)"
 			(at 129.54 302.26 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -11666,7 +11666,7 @@
 		)
 		(property
 			"MPN"
-			"C&K PTS645VL31-2 LFS (or a compatible 6x6 mm right-angle switch)"
+			"Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)"
 			(at 269.24 302.26 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -12591,7 +12591,7 @@
 		)
 		(property
 			"MPN"
-			"C&K PTS645VL31-2 LFS (or a compatible 6x6 mm right-angle switch)"
+			"Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)"
 			(at 408.94 302.26 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -13516,7 +13516,7 @@
 		)
 		(property
 			"MPN"
-			"C&K PTS645VL31-2 LFS (or a compatible 6x6 mm right-angle switch)"
+			"Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)"
 			(at 548.64 302.26 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -18282,6 +18282,7 @@
 			)
 		)
 	)
+	(no_connect (at 35.56 40.64) (uuid "40a0ee4b-1c0e-5fe3-9249-353927199f10"))
 	(symbol
 		(lib_id "power:GND")
 		(at 71.12 48.26 0)
@@ -18539,12 +18540,6 @@
 		(at 407.67 63.5 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "049308e4-e7c4-57d1-997c-8bcd319a5af8")
-	)
-	(junction
-		(at 35.56 43.18)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4e606fca-5ff5-56ef-86fb-e7973c8948e5")
 	)
 	(junction
 		(at 35.56 45.72)
@@ -18813,11 +18808,6 @@
 		(pts (xy 39.37 38.1) (xy 46.99 38.1))
 		(stroke (width 0) (type default))
 		(uuid "d2d001e4-79ca-583e-a99a-5198da2f8479")
-	)
-	(wire
-		(pts (xy 35.56 40.64) (xy 35.56 43.18))
-		(stroke (width 0) (type default))
-		(uuid "59cf7401-4579-545a-bed0-17dbaecb60a9")
 	)
 	(wire
 		(pts (xy 35.56 43.18) (xy 35.56 45.72))

@@ -106,7 +106,8 @@ FP_R = 'Resistor_SMD:R_0805_2012Metric'
 FP_C = 'Capacitor_SMD:C_0805_2012Metric'
 FP_SOIC16 = 'Package_SO:SOIC-16_3.9x9.9mm_P1.27mm'
 FP_SOIC14 = 'Package_SO:SOIC-14_3.9x8.7mm_P1.27mm'
-FP_SW = 'Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx31-2LFS'
+FP_SW = 'Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx31-2LFS'   # fits the Würth WS-TATU too
+SW_MPN = 'Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)'
 FP_LED = 'LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm'
 FP_RCA = LIB + ':RCA_RCJ-04x_or_Wire'
 RCA_MPN = 'Same Sky RCJ-047, orange (or an insulated panel jack on wires)'
@@ -153,7 +154,7 @@ for i in range(N_CH):
         (X + 2.572, Y_LED, 0), mpn='LED 3 mm, e.g. green, mounted lying', lcsc='',
         desc=f'Indicator input {k}')
     add(f'SW{k}', 'Button', 'Switch:SW_Push', FP_SW, {'1': f'/I{k}', '2': 'GND'},
-        (X - 1.4, Y_SW, 180), mpn='C&K PTS645VL31-2 LFS (or a compatible 6x6 mm right-angle switch)', lcsc='',
+        (X - 1.4, Y_SW, 180), mpn=SW_MPN, lcsc='',
         desc=f'Direct select input {k} (optional)')
     add(f'RP{k}', '10k', 'Device:R', FP_R, {'1': f'/I{k}', '2': '+5V'},
         None, mpn='0805 10k 1%', lcsc='C17414', desc='Pull-up of the button')
@@ -197,15 +198,16 @@ add('D21', '1N4148W', 'Diode:1N4148W', 'Diode_SMD:D_SOD-123', {'1': '/GSn', '2':
 add('D22', '1N4148W', 'Diode:1N4148W', 'Diode_SMD:D_SOD-123', {'1': '+5V', '2': '/VR'}, None,
     mpn='1N4148W', lcsc='C81598', desc='Fast discharge of the power-on reset')
 add('SW9', 'NEXT', 'Switch:SW_Push', FP_SW, {'1': '/NXT', '2': 'GND'}, None,
-    mpn='C&K PTS645VL31-2 LFS (or compatible)', lcsc='', desc='Next input, 1-2-...-8-1 (optional)')
+    mpn=SW_MPN, lcsc='', desc='Next input, 1-2-...-8-1 (optional)')
 for ref in ['C1', 'C2', 'C3', 'C4']:
     add(ref, '100n', 'Device:C', FP_C, {'1': '+5V', '2': 'GND'}, None,
         mpn='0805 100nF 50V X7R', lcsc='C49678', desc='Decoupling')
 
 # ---- supply ---------------------------------------------------------------
-add('J10', '24V DC', 'Connector:Barrel_Jack_Switch', 'Connector_BarrelJack:BarrelJack_Horizontal',
-    {'1': '/VIN', '2': 'GND', '3': 'GND'}, None,
-    mpn='DC-005 barrel jack 5.5/2.1 mm (centre positive)', lcsc='', desc='Supply 24 V DC')
+add('J10', '24V DC', 'Connector:Barrel_Jack_Switch', 'Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002',
+    {'1': '/VIN', '2': 'GND', '3': None}, None,          # 3: switch, for plug detection only (datasheet)
+    mpn='Würth 694106301002 (WR-DC, 2.0 mm pin, for plugs 5.5/2.1 mm, centre positive)', lcsc='',
+    desc='Supply 24 V DC')
 add('D20', 'SS14', 'Diode:SS14', 'Diode_SMD:D_SMA', {'1': '+24V', '2': '/VIN'}, None,
     mpn='SS14', lcsc='C2480', desc='Reverse polarity protection')
 add('C10', '47u 35V', 'Device:C_Polarized', 'Capacitor_SMD:CP_Elec_6.3x7.7', {'1': '+24V', '2': 'GND'}, None,

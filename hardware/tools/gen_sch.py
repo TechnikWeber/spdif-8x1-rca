@@ -381,7 +381,7 @@ def power_section(s):
     s.place('C12', 116.84, 41.91)
     s.wire(s.P('J10', 1), s.P('D20', 2))
     s.label('VIN', 39.37, 38.1)
-    s.wire(s.P('J10', 3), s.P('J10', 2), (35.56, 45.72), (35.56, 48.26))
+    s.wire(s.P('J10', 2), (35.56, 45.72), (35.56, 48.26))          # pin 3 (switch) stays open
     s.power('GND', 35.56, 48.26, 'down')
     s.wire((35.56, 45.72), (43.18, 45.72))
     s.pwr_flag(43.18, 45.72, 'down')

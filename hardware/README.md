@@ -16,7 +16,7 @@ and how to order it: [README](../README.md).
 | `fab/spdif-8x1-rca-jlcpcb-bom.csv`, `fab/spdif-8x1-rca-jlcpcb-cpl.csv` | SMD assembly at JLCPCB, top side: parts with their LCSC numbers, and their placement |
 | `lib/spdif-8x1-rca.kicad_sym` | symbol of the relay HB2E (made from KiCad's Omron G5V-2) |
 | `lib/spdif-8x1-rca.pretty/` | footprints of the relay HB2E and of the RCA jack (series RCJ-04) with its two wire pads |
-| `lib/spdif-8x1-rca.3dshapes/` | 3D models (VRML) of the relay and the orange jack RCJ-047 |
+| `lib/spdif-8x1-rca.3dshapes/` | 3D models (VRML) of the relay, the orange jack RCJ-047 and the barrel jack J10 |
 | `tools/` | the scripts (MIT) |
 
 ## Design
@@ -29,6 +29,10 @@ and how to order it: [README](../README.md).
   repository and the licence (`REVISION`, `REPO_URL` and `LICENSE` in design.py).
 - Back edge: inputs J1–J8 and output J9 at a pitch of 15 mm, the 24 V barrel jack J10 at the left. Front edge:
   buttons SW1–SW8, each with its LED, and NEXT (SW9) at the left.
+- Buttons: Würth WS-TATU 431256031726 (260 gf) on KiCad's footprint of the C&K PTS645VL31-2 LFS, which has the
+  same holes: the contacts 4.5 mm apart, 2.5 mm behind them the frame legs 7.0 mm apart (Würth's pins 1 and 4,
+  its ground terminal), which stay without a net. KiCad's holes for the legs are 1.3 mm, Würth recommends 1.0 mm.
+  The actuator ends 3.15 mm in front of the contacts.
 - Channel k has Jk, Kk, RTk, Dk, Qk, RBk, RBEk, RLk, LEDk and SWk; only the pull-up RPk of SWk sits in the logic
   section.
 - Every jack footprint takes either a board jack of the series RCJ-04 (fitted: the orange RCJ-047, LCSC C4992210)
@@ -60,7 +64,9 @@ and how to order it: [README](../README.md).
 
 ### Supply
 
-- J10: 24 V DC, barrel jack 5.5/2.1 mm, centre positive. D20 (SS14) against reverse polarity, C10 47 µF.
+- J10: 24 V DC, Würth WR-DC 694106301002 for plugs 5.5/2.1 mm, centre positive, its front face on the back edge.
+  Its switch (pin 3) stays open: the datasheet allows it for plug detection only. D20 (SS14) against reverse
+  polarity, C10 47 µF.
 - U10 (78L05): 5 V for the logic and the LEDs.
 - The relay coils take 24 V / 1 kΩ, 24 mA each, and only one relay is on at a time: about 30 mA in all.
 
@@ -79,7 +85,7 @@ $py = "C:\Program Files\KiCad\10.0\bin\python.exe"
 |---|---|
 | `design.py` | the data of the design: parts, nets, placement, paths |
 | `gen_libs.py` | the symbol and the footprints in `lib/`, with the 3D models of `models3d.py` |
-| `models3d.py` | simple 3D models of the relay HB2E and the jack RCJ-047, after their datasheets |
+| `models3d.py` | simple 3D models of the relay HB2E, the jack RCJ-047 and the barrel jack WR-DC, after their datasheets |
 | `gen_sch.py` | the schematic, drawn from design.py; compares its netlist (from kicad-cli) with design.py |
 | `gen_pcb.py` | the board: outline, placement, the 75 Ω lines, routing of the logic (`router.py`, `autoroute.py`), zones, silkscreen, the project file with its rules and the library tables |
 | `pcbkit.py`, `sexpr.py` | helpers for pcbnew and for KiCad's file format |

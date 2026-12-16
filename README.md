@@ -116,9 +116,9 @@ logic and one channel, page 4 is the bill of materials.*
 3. **Through-hole parts**, to buy and solder yourself:
    - 8 × relay Panasonic HB2E-DC24V
    - 9 × RCA jack Same Sky RCJ-047 (orange; any jack of the series RCJ-04 fits), or panel jacks on coax cable
-   - up to 9 × button C&K PTS645VL31-2 LFS (6 × 6 mm, right angle)
+   - up to 9 × button Würth 431256031726 (WS-TATU, 6 × 6 mm, right angle, 260 gf), or the C&K PTS645VL31-2 LFS
    - 8 × LED 3 mm, mounted lying
-   - 1 × barrel jack 5.5/2.1 mm
+   - 1 × barrel jack Würth 694106301002 (WR-DC, for plugs 5.5/2.1 mm)
 
 The complete list is the [BOM](hardware/spdif-8x1-rca/spdif-8x1-rca-bom.csv), also on page 4 of the assembly drawing.
 
@@ -141,12 +141,15 @@ and 9 $ customs for a delivery to Germany, 28 $ in all. One board thus costs 2 $
 - **JP1:** leave it open, so that the logic stays isolated from the audio. Closed, it ties the ground of the logic
   to the ground of the output J9.
 - **Front panel:** match the length of the button actuators and the position of the lying LEDs to the front panel.
+  An actuator of the length H (from the contacts) ends H − 1.4 mm in front of the front edge: 1.75 mm with the
+  431256031726. The WS-TATU also comes with H = 3.85, 5.85 and 8.35 mm (431256038726, 431256058726,
+  431256083726), on the same holes.
 
 ## Repository layout
 
 ```
 hardware/spdif-8x1-rca/   KiCad 10 project: schematic, board, schematic PDF, assembly drawing, 1:1 print, BOM
-hardware/lib/             own symbol (HB2E), footprints (HB2E, RCA jack or cable) and their 3D models
+hardware/lib/             own symbol (HB2E), footprints (HB2E, RCA jack or cable), 3D models (also of the DC jack)
 hardware/fab/             Gerbers (zip) and the BOM and placement files for JLCPCB
 hardware/tools/           the Python scripts that generate all of the above — MIT
 docs/images/              the pictures of this README

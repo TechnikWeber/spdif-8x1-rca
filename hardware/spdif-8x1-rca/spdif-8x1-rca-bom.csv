@@ -6,7 +6,7 @@ Item,Qty,References,Value,Footprint,Part / maker no.,LCSC,Mounting,Function
 5,10,"D1, D2, D3, D4, D5, D6, D7, D8, D21, D22",1N4148W,D_SOD-123,1N4148W,C81598,SMD,Flyback diode / Decouples /GS / Fast discharge of the power-on reset
 6,1,D20,SS14,D_SMA,SS14,C2480,SMD,Reverse polarity protection
 7,9,"J1, J2, J3, J4, J5, J6, J7, J8, J9",RCJ-047 / wire,RCA_RCJ-04x_or_Wire,"Same Sky RCJ-047, orange (or an insulated panel jack on wires)",C4992210,THT,"Input 1-8 (S/PDIF coax, 75 Ohm) / Output (S/PDIF coax)"
-8,1,J10,24V DC,BarrelJack_Horizontal,DC-005 barrel jack 5.5/2.1 mm (centre positive),,THT,Supply 24 V DC
+8,1,J10,24V DC,BarrelJack_Wuerth_6941xx301002,"Würth 694106301002 (WR-DC, 2.0 mm pin, for plugs 5.5/2.1 mm, centre positive)",,THT,Supply 24 V DC
 9,8,"K1, K2, K3, K4, K5, K6, K7, K8",HB2E-DC24V,Relay_DPDT_Panasonic_HB2E,Panasonic HB2E-DC24V,,THT,"Relay 2 Form C: pole B signal, pole A shield"
 10,8,"LED1, LED2, LED3, LED4, LED5, LED6, LED7, LED8",LED 3mm,LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm,"LED 3 mm, e.g. green, mounted lying",,THT,Indicator input 1-8
 11,8,"Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8",MMBT3904,SOT-23,MMBT3904,C20526,SMD,Relay driver (open collector)
@@ -15,8 +15,8 @@ Item,Qty,References,Value,Footprint,Part / maker no.,LCSC,Mounting,Function
 14,9,"R22, RP1, RP2, RP3, RP4, RP5, RP6, RP7, RP8",10k,R_0805_2012Metric,0805 10k 1%,C17414,SMD,"Clock RC, discharge (NEXT) / Pull-up of the button"
 15,8,"RB1, RB2, RB3, RB4, RB5, RB6, RB7, RB8",4k7,R_0805_2012Metric,0805 4k7 1%,C17673,SMD,Base resistor
 16,8,"RT1, RT2, RT3, RT4, RT5, RT6, RT7, RT8",75R,R_0805_2012Metric,0805 75R 1%,C17949,SMD,75 Ohm termination (relay released)
-17,8,"SW1, SW2, SW3, SW4, SW5, SW6, SW7, SW8",Button,SW_Tactile_SPST_Angled_PTS645Vx31-2LFS,C&K PTS645VL31-2 LFS (or a compatible 6x6 mm right-angle switch),,THT,Direct select input 1-8 (optional)
-18,1,SW9,NEXT,SW_Tactile_SPST_Angled_PTS645Vx31-2LFS,C&K PTS645VL31-2 LFS (or compatible),,THT,"Next input, 1-2-...-8-1 (optional)"
+17,8,"SW1, SW2, SW3, SW4, SW5, SW6, SW7, SW8",Button,SW_Tactile_SPST_Angled_PTS645Vx31-2LFS,"Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)",,THT,Direct select input 1-8 (optional)
+18,1,SW9,NEXT,SW_Tactile_SPST_Angled_PTS645Vx31-2LFS,"Würth 431256031726 (WS-TATU 6 x 6 mm, right angle, 260 gf; or C&K PTS645VL31-2 LFS)",,THT,"Next input, 1-2-...-8-1 (optional)"
 19,1,U1,74HC148,SOIC-16_3.9x9.9mm_P1.27mm,SN74HC148DR,C6819,SMD,8-to-3 priority encoder
 20,1,U2,74HC161,SOIC-16_3.9x9.9mm_P1.27mm,"74HC161D,653",C5610,SMD,"4-bit counter, synchronous load"
 21,1,U3,74HC238,SOIC-16_3.9x9.9mm_P1.27mm,"74HC238D,653",C5620,SMD,"3-to-8 decoder (one of eight, active high)"

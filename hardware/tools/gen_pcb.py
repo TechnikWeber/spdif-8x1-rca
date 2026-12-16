@@ -14,6 +14,7 @@ sys.path.insert(0, HERE)
 import pcbnew  # noqa: E402
 from pcbkit import Kit, F, B, V, render, MM, TOMM  # noqa: E402
 import design as D  # noqa: E402
+import models3d  # noqa: E402
 
 PRJ = str(D.BOARD_DIR)
 PCBFILE = str(D.PCB_FILE)
@@ -34,7 +35,7 @@ X_24V = 43.9                     # +24 V feed (bottom side)
 Y_24V_TOP = 12.25
 
 LOGIC = {
-    'J10': (15.0, 13.75, 270), 'D20': (24.5, 13.75, 180), 'C10': (32.0, 7.0, 90),
+    'J10': (15.0, 13.5, 180), 'D20': (24.5, 13.5, 180), 'C10': (32.0, 7.0, 90),
     'U10': (30.5, 16.8, 180), 'C11': (35.2, 15.3, 0), 'C12': (35.2, 18.3, 0),
     'U1': U1P, 'U2': U2P, 'U3': U3P, 'U4': U4P,
     'C1': (27.5, 52.8, 0), 'C2': (32.5, 26.0, 270), 'C3': (43.3, 45.5, 270), 'C4': (22.5, 18.5, 270),
@@ -44,6 +45,9 @@ LOGIC = {
 }
 for _k in range(1, 9):
     LOGIC[f'RP{_k}'] = (X_IVIA[_k], Y_RP, 270)
+# J10 lies with its front face on the back edge, 13.5 mm in front of its pin 1. KiCad's footprint of the Würth jack
+# has no 3D model in KiCad's library: it gets ours (models3d.py).
+OWN3D = {'Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002': models3d.WRDC}
 
 
 def pos_of(c):
@@ -278,6 +282,9 @@ def silk(kit):
         r.SetTextAngleDegrees(0)
         r.SetPosition(V(x - 3.0, y))
         r.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+    r = kit.fps['J10'].Reference()                  # left of the jack: in front of it the reference would touch U4's
+    r.SetPosition(V(9.25, 5.3))
+    r.SetTextAngleDegrees(270)
     kit.fps['U1'].Reference().SetPosition(V(27.5, 39.7))
     kit.fps['C1'].Reference().SetPosition(V(30.6, 52.8))
 
@@ -406,6 +413,8 @@ def build(do_route=True, do_fill=True):
     for c in D.COMPONENTS:
         x, y, r = pos_of(c)
         fp = kit.place(c, x, y, r, SCH_FILE)
+        if c['footprint'] in OWN3D:
+            fp.Models()[0].m_Filename = models3d.model_path(OWN3D[c['footprint']])
         # as "Update PCB from Schematic": the fields of the symbols and the nets of unconnected pins
         for name, val in symbol_fields(c).items():
             fp.SetField(name, val)
