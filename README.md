@@ -93,7 +93,8 @@ the front.*
 ![The bottom of the board, seen from below: no parts, the ground islands of the jacks and the control lines](docs/images/spdif-8x1-rca-3d-bottom.png)
 
 *From above and from below. All parts are on the top; the wire pads SIG and GND sit between each jack and its
-relay. The back carries the revision and the address of this repository.*
+relay. The silkscreen names the supply (24 V DC, centre positive) and carries a title block in front of the
+buttons; the back carries the revision, the address of this repository and the licence.*
 
 ![Page 1 of the assembly drawing: overview of the board with every reference](docs/images/spdif-8x1-rca-assembly.png)
 

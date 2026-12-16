@@ -37,4 +37,7 @@ microcontroller. The owner writes in German; answer in German.
   publishes `web/`. Run `export3d.py` after every change of the board and commit its output with it.
 - KiCad's raytracer is not deterministic: every run of `images.py` changes the pixels of every picture a little, so
   commit only the pictures whose view has changed (`images.py 3d.png copper` renders single ones).
+- `gen_libs.py`, `gen_sch.py` and `gen_pcb.py` write the same files while their sources stay the same (fixed UUIDs,
+  a fixed seed for KiCad's), apart from the date in the title blocks. The PDFs of `export.py` then differ only in
+  their dates: leave those out of a commit.
 - Never run `convert` in Git Bash on Windows (it is the FAT-to-NTFS tool of Windows); scale pictures with PIL.

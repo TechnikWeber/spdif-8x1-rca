@@ -23,8 +23,10 @@ and how to order it: [README](../README.md).
 
 ### Board
 
-- 179.5 × 63 mm, 2 layers, 1.6 mm FR4, 1 oz copper; all parts on the top. Four M3 holes without copper. The back
-  carries the revision and the address of the repository (`REVISION` and `REPO_URL` in design.py).
+- 179.5 × 63 mm, 2 layers, 1.6 mm FR4, 1 oz copper; all parts on the top. Four M3 holes without copper.
+- Silkscreen on the top: the jacks, the supply (24 V DC and the sign of its polarity), JP1, the buttons and a
+  title block between the transistors and the buttons. The back carries the revision, the address of the
+  repository and the licence (`REVISION`, `REPO_URL` and `LICENSE` in design.py).
 - Back edge: inputs J1–J8 and output J9 at a pitch of 15 mm, the 24 V barrel jack J10 at the left. Front edge:
   buttons SW1–SW8, each with its LED, and NEXT (SW9) at the left.
 - Channel k has Jk, Kk, RTk, Dk, Qk, RBk, RBEk, RLk, LEDk and SWk; only the pull-up RPk of SWk sits in the logic
@@ -87,6 +89,10 @@ $py = "C:\Program Files\KiCad\10.0\bin\python.exe"
 
 `gen_sch.py` and `gen_pcb.py` overwrite the schematic and the board. Once the board is edited by hand in KiCad, the
 KiCad files are the source: do not run them again.
+
+As long as their sources stay the same, `gen_libs.py`, `gen_sch.py` and `gen_pcb.py` write the same files at every
+run, apart from the date in the title blocks: their UUIDs are fixed (`gen_pcb.py` seeds KiCad's generator). The
+Gerbers and PDFs of `export.py` then differ only in their dates, the pictures of `images.py` in a few pixels.
 
 On Linux the scripts should run with `python3` where KiCad 10 is installed; `design.py` looks for kicad-cli and
 the KiCad libraries in `/usr/share/kicad` and `/usr/local/share/kicad`. This has not been tried yet. The pictures

@@ -10,7 +10,6 @@
 import copy
 import os
 import sys
-import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -19,8 +18,14 @@ import models3d  # noqa: E402
 from sexpr import parse, dump, find, find_all, QStr  # noqa: E402
 
 
+_item = {'footprint': '', 'n': 0}     # header() starts the count for each footprint
+
+
 def u():
-    return str(uuid.uuid4())
+    """A fixed UUID for the next item of the footprint: from its name and the item's place in it, so that the
+    files change only when the footprint does."""
+    _item['n'] += 1
+    return D.uid(f"fp-{_item['footprint']}-{_item['n']}")
 
 
 def f(v):
@@ -63,6 +68,7 @@ def pad_tht(num, shape, x, y, sx, sy, drill, layers='"*.Cu" "*.Mask"'):
 
 
 def header(name, descr, tags):
+    _item.update(footprint=name, n=0)
     return (f'(footprint "{name}"\n\t(version 20260206)\n\t(generator "{D.PROJECT}-gen")\n'
             f'\t(layer "F.Cu")\n\t(descr "{descr}")\n\t(tags "{tags}")\n')
 

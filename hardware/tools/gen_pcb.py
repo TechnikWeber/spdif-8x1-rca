@@ -220,22 +220,46 @@ def stitch_rf(kit):
 # ------------------------------------------------------------------ silkscreen
 HIDE_REF = ('RT', 'D', 'Q', 'RBE', 'RB', 'RL', 'LED', 'RP', 'H')   # references only in the assembly drawing
 LEFT_COLUMN = ('R20', 'C20', 'R21', 'D21', 'R22', 'R23', 'C21', 'D22')
+# The title block in the style of OpenShortWave's (bold, narrow letters 2.2 mm high), as two pairs of lines in the
+# free strip between the transistors (y < 48.6) and the buttons (y > 55.7): one pair from its left end, one to its
+# right end. Only the LED lines LA1-LA8 cross the strip.
+TITLE_BLOCK = ((45.0, -1, (f'S/PDIF switch 8x1 · Rev {D.REVISION}', '8 coaxial inputs, 1 output · 75 Ω')),
+               (163.5, 1, ('Relays · 74HC logic · no microcontroller', 'TechnikWeber · DL4PW · 2026')))
+
+
+def polarity(kit, x, y):
+    """The sign of a barrel jack with its centre positive, (-)--(o--(+), centred on (x, y)."""
+    kit.circle(x - 3.0, y, 0.75)                        # minus
+    kit.line([(x - 3.4, y), (x - 2.6, y)])
+    kit.line([(x - 2.25, y), (x - 1.0, y)])             # to the sleeve
+    kit.arc(x, y, 1.0, 45, 315)                         # sleeve, open to the right
+    kit.circle(x, y, 0.2, filled=True)                  # centre pin
+    kit.line([(x + 0.35, y), (x + 2.25, y)])            # to the plus
+    kit.circle(x + 3.0, y, 0.75)                        # plus
+    kit.line([(x + 2.6, y), (x + 3.4, y)])
+    kit.line([(x + 3.0, y - 0.4), (x + 3.0, y + 0.4)])
 
 
 def silk(kit):
     for k in range(1, D.N_CH + 1):
         X = D.XCH[k - 1]
-        kit.text(f'IN{k}', X, 16.9, 1.1, thick=0.18)
-        kit.text(f'{k}', X + 3.85, 56.6, 1.0)
-    kit.text('OUT', D.X_OUT, 16.9, 1.1, thick=0.18)
-    kit.text('24V DC', 5.2, 11.0, 1.0)
-    kit.text('centre +', 5.2, 12.6, 0.8, thick=0.12)
-    kit.text('NEXT', 11.5, 56.4, 1.0)
+        kit.text(f'IN{k}', X, 16.9, 1.1, thick=0.22, bold=True)
+        kit.text(f'{k}', X + 3.85, 56.6, 1.0, thick=0.2, bold=True)
+    kit.text('OUT', D.X_OUT, 16.9, 1.1, thick=0.22, bold=True)
+    kit.text('75Ω', D.X_OUT + 1.0, 21.5, 1.5, thick=0.3, bold=True)     # between the GND vias right of the line
+    kit.text('NEXT', 11.5, 56.4, 1.0, thick=0.2, bold=True)
+    # supply: between H1 and the barrel jack J10
+    kit.text('24V DC', 4.4, 10.0, 1.5, width=1.2, thick=0.3, bold=True)
+    polarity(kit, 4.45, 13.75)
+    kit.text('GND link', 45.45, 29.4, 1.0, just=1)                  # below the solder jumper JP1
+    for x, just, lines in TITLE_BLOCK:
+        for i, line in enumerate(lines):
+            kit.text(line, x, 50.4 + 3.5 * i, 2.2, width=1.2, thick=0.3, bold=True, just=just)
     kit.text('S/PDIF switch 8x1, coax', 75.0, 26.2, 1.5, layer=pcbnew.B_SilkS, thick=0.22)
-    kit.text('75 Ohm CPWG: W=1.2 G=1.5 mm, 1.6 mm FR4', 135.0, 26.2, 1.0, layer=pcbnew.B_SilkS, thick=0.15)
-    # revision and repository, in the free strip between the GND vias (y = 43.9) and the control lines
-    kit.text(f"Rev {D.REVISION} - {D.REPO_URL.split('://', 1)[1]}", 100.0, 45.6, 1.2, layer=pcbnew.B_SilkS,
-             thick=0.18)
+    kit.text('75 Ω CPWG: W=1.2 G=1.5 mm, 1.6 mm FR4', 135.0, 26.2, 1.0, layer=pcbnew.B_SilkS, thick=0.15)
+    # revision, repository and licence, in the free strip between the GND vias (y = 43.9) and the control lines
+    kit.text(f"Rev {D.REVISION} · {D.REPO_URL.split('://', 1)[1]} · {D.LICENSE}", 100.0, 45.6, 1.2,
+             layer=pcbnew.B_SilkS, thick=0.18)
     # arrange the references
     for c in D.COMPONENTS:
         ref = c['ref']
@@ -367,6 +391,10 @@ def nc_netname(c, num):
 
 # ------------------------------------------------------------------ main
 def build(do_route=True, do_fill=True):
+    # KiCad gives every new item a random UUID and sorts the items of the file by it; the zone fills, too, come out
+    # a little different with other UUIDs. With a fixed seed every run writes the same file, as long as the board
+    # stays the same.
+    pcbnew.KIID.SeedGenerator(1)
     kit = Kit(PRJ, D.LIB, str(D.PRETTY))
     tb = kit.board.GetTitleBlock()
     tb.SetTitle(D.TITLE)

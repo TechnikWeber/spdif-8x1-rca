@@ -157,12 +157,14 @@ class Kit:
             s.SetWidth(MM(0.1))
             self.board.Add(s)
 
-    def text(self, txt, x, y, size=1.0, layer=pcbnew.F_SilkS, thick=0.15, rot=0, just=0):
+    def text(self, txt, x, y, size=1.0, layer=pcbnew.F_SilkS, thick=0.15, rot=0, just=0, width=None, bold=False):
+        """A text of the height size; width narrower than the height for condensed letters."""
         t = pcbnew.PCB_TEXT(self.board)
         t.SetText(txt)
         t.SetPosition(V(x, y))
         t.SetLayer(layer)
-        t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
+        t.SetTextSize(pcbnew.VECTOR2I(MM(width or size), MM(size)))
+        t.SetBold(bold)                     # before the thickness: SetBold sets a stroke of its own
         t.SetTextThickness(MM(thick))
         t.SetTextAngleDegrees(rot)
         if just < 0:
@@ -183,6 +185,28 @@ class Kit:
             s.SetLayer(layer)
             s.SetWidth(MM(w))
             self.board.Add(s)
+
+    def circle(self, x, y, r, layer=pcbnew.F_SilkS, w=0.15, filled=False):
+        s = pcbnew.PCB_SHAPE(self.board)
+        s.SetShape(pcbnew.SHAPE_T_CIRCLE)
+        s.SetCenter(V(x, y))
+        s.SetRadius(MM(r))
+        s.SetLayer(layer)
+        s.SetWidth(MM(w))
+        s.SetFilled(filled)
+        self.board.Add(s)
+
+    def arc(self, x, y, r, a0, a1, layer=pcbnew.F_SilkS, w=0.15):
+        """An arc around (x, y) from the angle a0 to a1 in degrees, anticlockwise as seen on the board
+        (0 points to +x, 90 to -y)."""
+        def p(a):
+            return V(x + r * math.cos(math.radians(a)), y - r * math.sin(math.radians(a)))
+        s = pcbnew.PCB_SHAPE(self.board)
+        s.SetShape(pcbnew.SHAPE_T_ARC)
+        s.SetArcGeometry(p(a0), p((a0 + a1) / 2), p(a1))
+        s.SetLayer(layer)
+        s.SetWidth(MM(w))
+        self.board.Add(s)
 
     # ------------------------------------------------------------------ filling, saving
     def fill(self):
