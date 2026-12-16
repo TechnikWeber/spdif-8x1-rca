@@ -5,6 +5,7 @@
   <a href="https://github.com/TechnikWeber/spdif-8x1-rca/actions/workflows/hardware.yml"><img alt="ERC and DRC" src="https://img.shields.io/github/actions/workflow/status/TechnikWeber/spdif-8x1-rca/hardware.yml?branch=main&label=ERC%20%2B%20DRC"></a>
   <img alt="KiCad 10" src="https://img.shields.io/badge/KiCad-10-blue">
   <img alt="S/PDIF coax, 75 Ohm" src="https://img.shields.io/badge/S%2FPDIF-coax%2C%2075%20%CE%A9-blue">
+  <a href="#ordering-at-jlcpcb"><img alt="PCB: 2 $ each (5 pcs at JLCPCB, net)" src="https://img.shields.io/badge/PCB-2%20%24%20each%20%285%20pcs%2C%20net%29-blue"></a>
   <a href="#license"><img alt="License: CERN-OHL-P / MIT / CC BY" src="https://img.shields.io/badge/license-CERN--OHL--P%20%2F%20MIT%20%2F%20CC%20BY-green"></a>
 </p>
 
@@ -120,6 +121,9 @@ logic and one channel, page 4 is the bill of materials.*
    - 1 × barrel jack 5.5/2.1 mm
 
 The complete list is the [BOM](hardware/spdif-8x1-rca/spdif-8x1-rca-bom.csv), also on page 4 of the assembly drawing.
+
+**Cost (December 2026):** five bare boards cost 10 $ at JLCPCB, plus 9 $ shipping with Global Standard Direct Line
+and 9 $ customs for a delivery to Germany, 28 $ in all. One board thus costs 2 $ net, without shipping and taxes.
 
 ### Before ordering
 

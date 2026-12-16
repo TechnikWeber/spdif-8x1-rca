@@ -41,3 +41,4 @@ microcontroller. The owner writes in German; answer in German.
   a fixed seed for KiCad's, the date of the revision: `DATE` in design.py changes with `REVISION`). The Gerbers and
   PDFs of `export.py` then differ only in the dates of their creation: leave those out of a commit.
 - Never run `convert` in Git Bash on Windows (it is the FAT-to-NTFS tool of Windows); scale pictures with PIL.
+- The price in the README's PCB badge and the cost under "Ordering at JLCPCB" are kept by hand: change them together.
