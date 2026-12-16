@@ -96,6 +96,9 @@ class AutoRouter:
                 polys = _pad_polys(p, F if TOP in layers else B)
                 for pts in polys:
                     R.paint_poly(layers, pts, halo, nid)
+                    if fp.GetReference().startswith('JP'):        # no via within 0.4 mm of a solder jumper's pad
+                        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+                        R.block_vias(min(xs) - 0.4, min(ys) - 0.4, max(xs) + 0.4, max(ys) + 0.4)
                 if net:
                     self.pads.setdefault((fp.GetReference(), p.GetNumber()), []).append((layers, polys, nid))
         # tracks, vias
@@ -229,15 +232,16 @@ def run(kit, order=None):
         ('/A1n', [('U1', 7), ('U2', 4)]),
         ('/A2n', [('U1', 6), ('U2', 5)]),
         ('/A0n', [('U1', 9), ('U2', 3)]),
+        ('/CLRn', [('JP2', 2), ('U2', 1)]),
         ('/CLKG', [('R25', 2), ('U2', 2), ('D24', 1)]),
         ('/CLK', [('U4', 2), ('R25', 1)]),
-        ('/RSTn', [('U4', 6), ('D24', 3), ('R26', 1), ('U3', 6)]),
+        ('/RSTn', [('U4', 6), ('D24', 3), ('R26', 1), ('U3', 6), ('JP2', 3)]),
         ('/VC', [('U4', 1), ('R20', 2), ('C20', 1), ('R21', 1), ('R22', 1)]),
         ('/VR', [('U4', 3), ('R23', 2), ('C21', 1), ('D22', 2)]),
         ('/DGS', [('R21', 2), ('D21', 2)]),
         ('/GSn', [('U1', 14), ('U2', 9), ('D21', 1)]),
         ('/NXT', [('R22', 2), ('SW9', 1)]),
-        ('/VBK', [('D23', 3), ('U2', 16), ('C2', 1), ('U2', 1), ('U3', 16), ('C3', 1)]),
+        ('/VBK', [('D23', 3), ('U2', 16), ('C2', 1), ('JP2', 1), ('U3', 16), ('C3', 1)]),
         ('+5V', [('C12', 1), ('D23', 1), ('C4', 1), ('U4', 14), ('R20', 1), ('R23', 1), ('D22', 1), ('U2', 7),
                  ('U2', 10), ('C1', 1), ('U1', 16), ('RP5', 2)]),
     ]

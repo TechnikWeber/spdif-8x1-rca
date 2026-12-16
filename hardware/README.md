@@ -20,7 +20,9 @@ and how to order it: [README](../README.md).
 | `tools/` | the scripts (MIT) |
 
 The STEP models `BarrelJack_Wuerth_6941xx301002.step` and `BatteryHolder_Wuerth_79528211_1x2032.step` come from
-Würth Elektronik (www.we-online.com). They stay Würth's: the licence of this project does not cover them.
+Würth Elektronik (www.we-online.com) and are included with Würth's permission. They stay Würth's: the licence of
+this project does not cover them. The body of the holder is coloured black here, as on the real part (Würth's
+model has it white).
 
 ## Design
 
@@ -28,9 +30,9 @@ Würth Elektronik (www.we-online.com). They stay Würth's: the licence of this p
 
 - 179.5 × 63 mm, 2 layers, 1.6 mm FR4, 1 oz copper; all parts on the top except the coin cell holder BT1, which
   sits on the bottom under the supply and stands 8.4 mm below the board. Four M3 holes without copper.
-- Silkscreen on the top: the jacks, the supply (24 V DC and the sign of its polarity), JP1, the buttons and a
-  title block between the transistors and the buttons. The back carries the revision, the address of the
-  repository and the licence (`REVISION`, `REPO_URL` and `LICENSE` in design.py), and BT1 with its cell.
+- Silkscreen on the top: the jacks, the supply (24 V DC and the sign of its polarity), JP1, JP2 (KEEP, IN1), the
+  buttons and a title block between the transistors and the buttons. The back carries the revision, the address
+  of the repository and the licence (`REVISION`, `REPO_URL` and `LICENSE` in design.py), and BT1 with its cell.
 - Back edge: inputs J1–J8 and output J9 at a pitch of 15 mm, the 24 V barrel jack J10 at the left. Front edge:
   buttons SW1–SW8, each with its LED, and NEXT (SW9) at the left.
 - Buttons: Würth WS-TATU 431256031726 (260 gf) on KiCad's footprint of the C&K PTS645VL31-2 LFS, which has the
@@ -65,7 +67,10 @@ Würth Elektronik (www.we-online.com). They stay Würth's: the licence of this p
 - U3 (74HC238) switches exactly one of Y1–Y8 high: transistor Qk (MMBT3904) turns relay Kk on, LEDk lights.
 - U2 and U3 run from VBK: from the 5 V through D23 (BAT54C), or from the coin cell BT1 (CR2032) through R24
   (1 kΩ, which limits a current into the cell should D23 fail). So U2 keeps the selected input while the power is
-  off; without a cell it starts with a random input. /CLR of U2 stays high.
+  off; without a cell it starts with a random input.
+- JP2 (solder jumper, pads 1 and 2 joined by copper: KEEP) ties /CLR of U2 to VBK. For a build without the cell,
+  cut 1–2 and bridge 2–3 (IN1): /CLR then follows the power-on reset, which clears U2, and the switch starts at
+  input 1.
 - Power-on reset (R23/C21, U4B/U4C), about 0.3 s: U3 is disabled and no relay is on, and D24 holds the clock of
   U2 low (R25/D24: the clock AND the reset) until the clock RC R20/C20 has settled, so that switching on does not
   step the counter. R26 keeps U3 off while U4 has no supply.

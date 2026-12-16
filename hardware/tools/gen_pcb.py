@@ -45,6 +45,7 @@ LOGIC = {
     # keeping the input over power-off: the coin cell holder on the bottom under the supply, its pin 1 (+) by U2
     'BT1': (25.5, 23.0, 50), 'R24': (25.5, 19.6, 90), 'D23': (29.0, 22.2, 270),
     'R25': (21.9, 28.4, 90), 'D24': (18.4, 28.9, 0), 'R26': (18.4, 32.0, 0),
+    'JP2': (34.2, 31.8, 270),       # right of U2: pad 1 (KEEP, VBK) at the top, pad 3 (IN1, RSTn) at the bottom
 }
 BOTTOM = ('BT1',)                # parts on the bottom side: (x, y) is pin 1, the rotation that of the flipped part
 for _k in range(1, 9):
@@ -299,6 +300,12 @@ def silk(kit):
         r = kit.fps[ref].Reference()
         r.SetPosition(V(x, y))
         r.SetTextAngleDegrees(angle)
+    # JP2 right of U2: its reference above it, its two settings beside its end pads
+    r = kit.fps['JP2'].Reference()
+    r.SetPosition(V(34.2, 28.9))
+    r.SetTextAngleDegrees(0)
+    kit.text('KEEP', 35.5, 30.8, 1.0, just=-1)
+    kit.text('IN1', 35.5, 33.1, 1.0, just=-1)
     # the coin cell holder on the bottom: below its body "BT1 CR2032", as read from below (mirrored: BT1 to the right)
     r = kit.fps['BT1'].Reference()
     r.SetPosition(V(41.4, 25.2))

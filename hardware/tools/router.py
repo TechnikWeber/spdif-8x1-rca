@@ -25,6 +25,7 @@ class Router:
         self.occ = [array('i', bytes(4 * self.N)) for _ in range(2)]
         self.core = [array('i', bytes(4 * self.N)) for _ in range(2)]
         self.plane = array('b', bytes(self.N))           # ground plane allowed here on the bottom?
+        self.novia = array('b', bytes(self.N))           # no via may touch these cells (pads of solder jumpers)
         self.clr = clearance
         self.w = width
         self.halo = clearance + width / 2.0               # margin around every copper object
@@ -153,6 +154,14 @@ class Router:
         d = d or self.via_d
         self.paint_seg([TOP, BOT], x, y, x, y, d / 2.0 + self.halo, net)
 
+    def block_vias(self, xa, ya, xb, yb):
+        """No via in the rectangle: on the pad of a solder jumper the solder would run into its hole."""
+        i0, i1, j0, j1 = self._bbox_cells(xa, ya, xb, yb)
+        for j in range(j0, j1 + 1):
+            for i in range(i0, i1 + 1):
+                if self.inside(i, j):
+                    self.novia[j * self.nx + i] = 1
+
     # ------------------------------------------------------------ search
     def _via_ok(self, ix, iy, net):
         nx = self.nx
@@ -161,6 +170,8 @@ class Router:
             if not (0 <= i < nx and 0 <= j < self.ny):
                 return False
             idx = j * nx + i
+            if self.novia[idx]:
+                return False
             for L in (TOP, BOT):
                 o = self.occ[L][idx]
                 if o != 0 and o != net:

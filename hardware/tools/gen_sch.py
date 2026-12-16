@@ -488,6 +488,18 @@ def backup_section(s):
     s.label('CLKG', 269.24, 154.94)
     s.wire(s.P('D24', 3), (281.94, 162.56), s.P('R26', 1))
     s.label('RSTn', 284.48, 162.56)
+    # JP2: /CLR of U2 to VBK (bridged by copper) or to the reset
+    s.place('JP2', 347.98, 130.81, fields={'Reference': (0, -6.35), 'Value': (0, -3.81)})
+    s.wire(s.P('JP2', 1), (340.36, 130.81))
+    s.label('VBK', 340.36, 130.81, 180)
+    s.wire(s.P('JP2', 3), (355.6, 130.81))
+    s.label('RSTn', 355.6, 130.81)
+    s.wire(s.P('JP2', 2), (347.98, 137.16), (353.06, 137.16))
+    s.label('CLRn', 353.06, 137.16)
+    s.text('JP2, 1-2 joined (KEEP): U2\n'
+           'keeps the input. Without the\n'
+           'cell, cut 1-2 and bridge 2-3\n'
+           '(IN1): input 1 at power-on.', 332.74, 140.97)
     s.text('U2 and U3 run from VBK: from +5 V through D23, or from\n'
            'the coin cell BT1 through R24, so U2 keeps the selected\n'
            'input while the power is off. During the power-on reset\n'
@@ -552,7 +564,8 @@ NOTES = """HOW IT WORKS
 - U3 (74HC238) switches exactly one of Y1..Y8 high -> transistor Qk turns
   relay Kk on, LEDk lights.
 - U2 and U3 run from VBK, +5 V or the coin cell BT1: U2 keeps the selected
-  input while the power is off (without a cell it starts at a random one).
+  input while the power is off. Without a cell it starts at a random one,
+  or at input 1 with JP2 bridged 2-3 instead of 1-2.
 - Power-on reset (R23/C21, U4B/U4C), about 0.3 s: U3 is disabled, no relay
   is on, and D24 holds the clock of U2 low until C20 has charged.
 

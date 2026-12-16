@@ -39,7 +39,8 @@ and hide the RCA jacks to see their footprints and the wire pads.
   The others are terminated with 75 Ω and stay isolated from each other, from the output and from the logic, so
   the switch makes no ground loops between the sources.
 - Discrete 74HC logic: no microcontroller and no firmware. A coin cell (CR2032) keeps the selected input while
-  the power is off, so the switch comes back on with it.
+  the power is off, so the switch comes back on with it. Built without the cell, it can start at input 1 instead
+  (solder jumper JP2).
 - Either or both ways of control can be fitted: eight direct select buttons, or one NEXT button that steps
   1 → 2 → … → 8 → 1.
 - 24 V DC from a plug-in supply (barrel jack 5.5/2.1 mm, centre positive), about 30 mA.
@@ -73,7 +74,8 @@ outputs high: that lights the LED of the input and, through a transistor (MMBT39
 relay. U4 (74HC14, Schmitt trigger) makes a debounced clock from every press, and a power-on reset during which no
 relay is on. U2 and U3 run from the 5 V through a Schottky diode, or from a CR2032 coin cell while the power is off:
 U2 keeps the selected input, and the reset holds its clock low until the clock has settled, so that switching on
-does not step it on. Without a cell the switch starts with a random input. The 24 V come in through a diode against
+does not step it on. Without a cell the switch starts with a random input, or with input 1 when the solder jumper
+JP2 is changed over: then the reset clears U2. The 24 V come in through a diode against
 reverse polarity; a 78L05 makes the 5 V of the logic.
 
 **Isolation.** Every input has its own ground island around its jack, on both layers. The solder jumper JP1 can tie
@@ -144,11 +146,16 @@ and 9 $ customs for a delivery to Germany, 28 $ in all. One board thus costs 2 $
   as about twice the enclosure of a bought 4x1 switch (95 × 47 × 15.5 mm), whose height is not enough here.
 - **Coin cell:** while the power is off, U2, U3 and the leakage of D23 draw typically well under 1 µA from the
   CR2032 (the datasheets allow up to about 20 µA at room temperature). Without the cell, or after changing it while
-  the power is off, the switch starts with a random input; changed while the switch is on, the cell keeps the input.
+  the power is off, the switch starts with a random input (or with input 1, see JP2); changed while the switch is
+  on, the cell keeps the input.
 - **Metal enclosure:** the sleeves of the jacks must not touch the back panel (holes larger than 8.3 mm, or
   insulated panel jacks); otherwise the enclosure joins the grounds of the inputs and the isolation is gone.
 - **JP1:** leave it open, so that the logic stays isolated from the audio. Closed, it ties the ground of the logic
   to the ground of the output J9.
+- **JP2** (next to U2): its pads 1 and 2 are joined by a thin copper trace (KEEP), so that U2 keeps the input on
+  the coin cell. For a build without the cell, cut that trace and bridge the pads 2 and 3 with solder (IN1): the
+  power-on reset then clears U2, and the switch starts at input 1. Always exactly one of the two: both would tie
+  VBK to the reset, neither would leave /CLR of U2 open.
 - **Front panel:** match the length of the button actuators and the position of the lying LEDs to the front panel.
   An actuator of the length H (from the contacts) ends H − 1.4 mm in front of the front edge: 1.75 mm with the
   431256031726. The WS-TATU also comes with H = 3.85, 5.85 and 8.35 mm (431256038726, 431256058726,
@@ -209,7 +216,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
   authors, [MIT](web/lib/three/LICENSE)
 - The STEP models of the barrel jack and of the coin cell holder in
   [`hardware/lib/spdif-8x1-rca.3dshapes/`](hardware/lib/spdif-8x1-rca.3dshapes/) come from
-  [Würth Elektronik](https://www.we-online.com). They stay Würth's: the licences above do not cover them.
+  [Würth Elektronik](https://www.we-online.com) and are included with Würth's permission. They stay Würth's: the
+  licences above do not cover them.
 
 ## Disclaimer
 

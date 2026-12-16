@@ -11,7 +11,8 @@ names of the two STEP models of Würth Elektronik in the same folder.
   sleeve of 8.3 mm, 9.5 mm long, its axis 8.0 mm over the board; centre contact in a 3.3 mm hole.
 - BarrelJack_Wuerth_6941xx301002.step (WRDC) and BatteryHolder_Wuerth_79528211_1x2032.step (HOLDER) are Würth's own
   models, not generated: the barrel jack J10 as on OpenShortWave, the coin cell holder BT1. Their offsets and rotations
-  are in gen_pcb.py (OWN3D) and gen_libs.py (holder()).
+  are in gen_pcb.py (OWN3D) and gen_libs.py (holder()). The body of the holder is coloured black (its COLOUR_RGB
+  #3406, white in Würth's file), as on the real part.
 
 The frame is that of the footprints: x to the right, VRML y up the footprint (footprint -y), z up from the board.
 Units of KiCad's VRML: 0.1 inch (UNIT).

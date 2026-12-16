@@ -493,6 +493,8 @@ def page_overview(board, parts, total):
         'C10, coin cell holder BT1). Fit the relays with their mark (pin 1) at the red pad.',
         '• JP1 (solder jumper) normally stays open, so that the logic stays isolated from the output. Closing it '
         'ties the logic GND to the ground of the output J9.',
+        '• JP2 (solder jumper next to U2): its pads 1–2 are joined by a copper trace (KEEP: the coin cell keeps the '
+        'input). Without the cell: cut that trace and bridge 2–3 with solder (IN1: the switch starts at input 1).',
     ], y + 20, size=31)
     return img
 
@@ -585,7 +587,7 @@ def build(pcb_path, out_pdf):
     p1 = page_overview(board, parts, total)
     refs_a = [r for r in ('J10', 'D20', 'C10', 'U10', 'C11', 'C12', 'U1', 'U2', 'U3', 'U4', 'C1', 'C2', 'C3', 'C4',
                           'R20', 'C20', 'R21', 'D21', 'R22', 'R23', 'C21', 'D22', 'SW9', 'JP1',
-                          'BT1', 'R24', 'D23', 'R25', 'D24', 'R26')]
+                          'BT1', 'R24', 'D23', 'R25', 'D24', 'R26', 'JP2')]
     refs_a += [f'RP{k}' for k in range(1, D.N_CH + 1)]
     p2 = detail_page(board, parts, total, 2, 'Detail A – supply and logic',
                      'Regulator, clock and reset, U1–U4, coin cell BT1, pull-ups RP1–RP8 of the buttons', WIN_A,
@@ -593,6 +595,8 @@ def build(pcb_path, out_pdf):
                          '• RP1–RP8 belong to the buttons SW1–SW8 (RPk to SWk).',
                          '• BT1 (dashed): the holder sits on the bottom side, its pins are soldered on the top side. '
                          'The CR2032 goes in with its + side away from the board.',
+                         '• JP2: KEEP (1–2, joined by copper) with the coin cell. Without it, cut 1–2 and bridge '
+                         '2–3 (IN1): the switch starts at input 1.',
                          '• U1–U4: pin 1 (red) at the notch or dot of the IC. D20 (SS14): cathode band to the red pad.',
                          '• C10 (electrolytic 47 µF/35 V): plus to the red pad.',
                      ])
