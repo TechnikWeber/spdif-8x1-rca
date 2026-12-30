@@ -2,6 +2,7 @@
 
 <p>
   <img alt="Status: designed, not built" src="https://img.shields.io/badge/status-designed%2C%20not%20built-orange">
+  <a href="https://github.com/TechnikWeber/spdif-8x1-rca/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/TechnikWeber/spdif-8x1-rca?style=flat&color=yellow"></a>
   <a href="https://github.com/TechnikWeber/spdif-8x1-rca/actions/workflows/hardware.yml"><img alt="ERC and DRC" src="https://img.shields.io/github/actions/workflow/status/TechnikWeber/spdif-8x1-rca/hardware.yml?branch=main&label=ERC%20%2B%20DRC"></a>
   <img alt="KiCad 10" src="https://img.shields.io/badge/KiCad-10-blue">
   <img alt="S/PDIF coax, 75 Ohm" src="https://img.shields.io/badge/S%2FPDIF-coax%2C%2075%20%CE%A9-blue">
