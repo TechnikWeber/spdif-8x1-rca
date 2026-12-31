@@ -8,6 +8,7 @@
   <img alt="S/PDIF coax, 75 Ohm" src="https://img.shields.io/badge/S%2FPDIF-coax%2C%2075%20%CE%A9-blue">
   <a href="#ordering-at-jlcpcb"><img alt="PCB: 2 $ each (5 pcs at JLCPCB, net)" src="https://img.shields.io/badge/PCB-2%20%24%20each%20%285%20pcs%2C%20net%29-blue"></a>
   <a href="#license"><img alt="License: CERN-OHL-P / MIT / CC BY" src="https://img.shields.io/badge/license-CERN--OHL--P%20%2F%20MIT%20%2F%20CC%20BY-green"></a>
+  <a href="https://discord.gg/M7bQbTjmQw"><img alt="Join TechnikWeber on Discord" src="https://img.shields.io/badge/Discord-TechnikWeber-5865F2?logo=discord&amp;logoColor=white"></a>
 </p>
 
 <p>
